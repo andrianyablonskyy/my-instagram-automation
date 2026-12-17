@@ -47,6 +47,7 @@ W, H, FPS = 1080, 1920, 30
 BG_TOP, BG_BOTTOM = (10, 18, 32), (22, 40, 66)
 FG, ACCENT, MUTED, SUB_BG = (240, 244, 248), (0, 190, 225), (140, 155, 175), (0, 0, 0)
 HIGHLIGHT = (255, 214, 0)
+SUB_FG = (240, 244, 248)
 GAP_S = 0.35                       # pause after each scene
 WORDS_PER_SECOND = 2.6             # for silent videos
 SUB_WORDS = 3                      # words per subtitle cue
@@ -317,7 +318,7 @@ class Renderer:
         x, y = (W - total_w) / 2, 1380
         d.rounded_rectangle([x - 36, y - 26, x + total_w + 36, y + 100], 24, fill=SUB_BG)
         for (w, s, e), wd in zip(words, widths):
-            d.text((x, y), w, font=fnt, fill=HIGHLIGHT if s <= t < e + 0.05 else FG)
+            d.text((x, y), w, font=fnt, fill=HIGHLIGHT if s <= t < e + 0.05 else SUB_FG)
             x += wd + space
 
 

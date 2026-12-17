@@ -35,7 +35,7 @@ def font(bold: bool, size: int) -> ImageFont.FreeTypeFont:
 def render(slide: dict, idx: int, total: int, handle: str, out: Path) -> None:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    title = textwrap.wrap(str(slide.get("title", "")), 18)
+    title = textwrap.wrap(str(slide.get("title", "")), 16)
     body = [ln for para in str(slide.get("body", "")).split("\n")
             for ln in (textwrap.wrap(para, 30) or [""])]
     height = len(title) * 108 + 60 + len(body) * 76
