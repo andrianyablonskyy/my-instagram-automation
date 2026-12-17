@@ -1,26 +1,26 @@
 type: carousel
-auto_publish: false
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  The EU Cyber Resilience Act explained without a single lawyer joke. Well, one. ⚖️
+  EU Cyber Resilience Act без жодного жарту про юристів. Ну, майже без жодного. ⚖️
 
-  If you sell connected devices in the EU, security updates, vulnerability handling and an SBOM stop being "nice to have". Swipe for the 30-second version.
+  Якщо ви продаєте підключені пристрої в ЄС, оновлення безпеки, обробка вразливостей і SBOM більше не "приємний бонус". Гортайте, тут версія на 30 секунд.
 
-  Save it. Your compliance officer will ask next quarter.
+  Збережіть. Ваш compliance-офіцер спитає наступного кварталу.
 hashtags: [cybersecurity, iot, embeddedsystems]
 auto_hashtags: true
 max_hashtags: 5
 ad: checklist
 media: [slide-01.jpg, slide-02.jpg, slide-03.jpg, slide-04.jpg, slide-05.jpg, slide-06.jpg]
 slides:
-  - title: "EU Cyber Resilience Act in 30 seconds"
-    body: "For anyone who sells connected devices in the EU."
-  - title: "1. Secure by default"
-    body: "No default passwords. No open debug ports. Yes, that one too."
-  - title: "2. Security updates"
-    body: "You must be able to ship security fixes for the support period. OTA isn't optional anymore."
-  - title: "3. Vulnerability handling"
-    body: "A way to receive reports, fix them, and tell users. Actively exploited issues must be reported fast."
+  - title: "EU Cyber Resilience Act за 30 секунд"
+    body: "Для всіх, хто продає підключені пристрої в ЄС."
+  - title: "1. Безпека за замовчуванням"
+    body: "Жодних паролів за замовчуванням. Жодних відкритих debug-портів. Так, і цього теж."
+  - title: "2. Оновлення безпеки"
+    body: "Ви маєте випускати виправлення протягом усього періоду підтримки. OTA більше не опція."
+  - title: "3. Обробка вразливостей"
+    body: "Спосіб отримувати звіти, виправляти і повідомляти користувачів. Про активні атаки звітувати швидко."
   - title: "4. SBOM"
-    body: "Know every component in your firmware. Including that library from 2014."
-  - title: "Not ready yet?"
-    body: "Comment CHECKLIST and I'll send you my readiness checklist."
+    body: "Знайте кожен компонент своєї прошивки. Навіть ту бібліотеку з 2014-го."
+  - title: "Ще не готові?"
+    body: "Напишіть ЧЕКЛІСТ у коментарях, і я надішлю чекліст готовності."

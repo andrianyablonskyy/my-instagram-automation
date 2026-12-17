@@ -1,25 +1,25 @@
 type: reel
-auto_publish: false
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  Roast my architecture #1: a smart pill box with four clouds. ☁️☁️☁️☁️
+  Підсмажую архітектуру #1: розумна таблетниця з чотирма хмарами. ☁️☁️☁️☁️
 
-  One for the app, one for analytics, one "for later" and one nobody remembers creating. Fix: one backend, one identity, one place for patient data. Fewer clouds, fewer audits, fewer 2am calls.
+  Одна для застосунку, одна для аналітики, одна "на потім" і одна, яку ніхто не памʼятає, як створив. Рішення: один бекенд, одна ідентифікація, одне місце для даних пацієнтів. Менше хмар, менше аудитів, менше дзвінків о 2 ночі.
 
-  Want your architecture roasted (gently)? 🔥
+  Хочете, щоб я (лагідно) підсмажив вашу архітектуру? 🔥
 hashtags: [medtech, iot, softwarearchitecture]
 auto_hashtags: true
 max_hashtags: 5
 media: [reel.mp4]
 video:
   voice: auto
-  label: "ROAST #1"
+  label: "ПІДСМАЖУЮ #1"
   ad: free-review
   scenes:
-    - show: "A smart pill box. With 4 clouds."
-      say: "Today's roast. A smart pill box. Connected to four different clouds."
-    - show: "App. Analytics. 'Later'. ???"
-      say: "One for the app, one for analytics, one for later, and one nobody remembers creating."
-    - show: "4 clouds = 4 audits"
-      say: "Four clouds means four security audits, four bills, and patient data in four places. Regulators love that."
-    - show: "Fix: 1 backend, 1 identity"
-      say: "Fix. One backend, one identity system, one home for patient data."
+    - show: "Розумна таблетниця. З 4 хмарами."
+      say: "Сьогодні підсмажуємо розумну таблетницю. Підключену до чотирьох різних хмар."
+    - show: "Застосунок. Аналітика. 'На потім'. ???"
+      say: "Одна для застосунку, одна для аналітики, одна на потім, і одна, яку ніхто не памʼятає, як створив."
+    - show: "4 хмари = 4 аудити"
+      say: "Чотири хмари це чотири аудити безпеки, чотири рахунки і дані пацієнтів у чотирьох місцях. Регулятори в захваті."
+    - show: "Рішення: 1 бекенд, 1 ідентифікація"
+      say: "Рішення. Один бекенд, одна система ідентифікації, один дім для даних пацієнтів."

@@ -1,18 +1,20 @@
-# Content calendar
+# Календарний план постів
 
-Times are Kyiv time (Europe/Kyiv) (`timezone` in `config/brand.yml`). A post goes out when you create
-its tag, or automatically at its time if `auto_publish: true` is set in its `post.yml`.
+Час київський (`timezone: Europe/Kyiv` у `config/brand.yml`). Пост публікується, коли ви
+створюєте його тег, або автоматично в зазначений час, якщо в `post.yml` стоїть
+`auto_publish: true`. Мова постів, озвучки і субтитрів: українська.
 
-| Post id | Format | Topic | Offer advertised |
+| Дата і час | Формат | Тема | Оффер у пості |
 |---|---|---|---|
-| post-20261218-080000 | Carousel | Intro: your prototype is 20% of the product | checklist |
-| post-20261219-120000 | Reel, HACK #1 | A/B partitions so OTA can't brick devices | free-review |
-| post-20270105-080000 | Reel, HACK #2 | Hardware watchdog done right | ota-audit |
-| post-20270106-123000 | Carousel | EU Cyber Resilience Act in 30 seconds | checklist |
-| post-20270107-080000 | Reel, HACK #3 | Aggregate on the edge, cut cloud bills | blueprint |
-| post-20270112-080000 | Reel, ROAST #1 | Smart pill box with four clouds | free-review |
-| post-20270113-123000 | Carousel | The real cost of a connected device | blueprint |
-| post-20270114-080000 | Reel, HACK #4 | Lock JTAG/SWD and turn on secure boot | ota-audit |
+| Пт 18.12.2026 08:00 | Карусель | Прототип це лише 20% продукту (знайомство) | Чекліст |
+| Сб 19.12.2026 12:00 | Reel, ЛАЙФХАК #1 | A/B розділи: OTA більше не вбиває пристрої | Безкоштовний розбір |
+| Вт 05.01.2027 08:00 | Reel, ЛАЙФХАК #2 | Апаратний watchdog правильно | Аудит OTA та безпеки |
+| Ср 06.01.2027 12:30 | Карусель | EU Cyber Resilience Act за 30 секунд | Чекліст |
+| Чт 07.01.2027 08:00 | Reel, ЛАЙФХАК #3 | Агрегація на пристрої: мінус 90% трафіку | Воркшоп "План" |
+| Вт 12.01.2027 08:00 | Reel, ПІДСМАЖУЮ #1 | Розумна таблетниця з чотирма хмарами | Безкоштовний розбір |
+| Ср 13.01.2027 12:30 | Карусель | Реальна ціна підключеного пристрою | Воркшоп "План" |
+| Чт 14.01.2027 08:00 | Reel, ЛАЙФХАК #4 | Блокуємо JTAG/SWD і вмикаємо secure boot | Аудит OTA та безпеки |
 
-Next ideas: HACK #5 power budget for battery devices, REGULATION IN 30 S: UN R155/R156,
-ROAST #2: a car feature behind a paywall nobody can update, "what I fixed this month".
+Далі (серія "Лайфхаки архітектури embedded ПЗ"): тонкий HAL для заміни MCU, superloop vs
+RTOS vs event-driven, crash dump у no-init RAM, версіонування всього, версіоновані формати
+повідомлень, енергобюджет, унікальні ключі на заводі, тести прошивки на ПК, feature flags.

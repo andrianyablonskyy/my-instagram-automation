@@ -1,26 +1,26 @@
 type: carousel
-auto_publish: false
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  "How much does a connected device cost?" The honest answer has more than one line. 🧾
+  "Скільки коштує підключений пристрій?" Чесна відповідь не вміщується в один рядок. 🧾
 
-  Hardware is the part everyone budgets. Connectivity, cloud, updates and support are the parts that show up later with friends. Swipe before you sign the budget.
+  Залізо закладають у бюджет усі. Звʼязок, хмара, оновлення і підтримка приходять пізніше і з друзями. Гортайте, перш ніж підписати бюджет.
 
-  Send this to your CFO before they find out the hard way.
+  Надішліть своєму CFO, поки він не дізнався сам.
 hashtags: [iot, hardware, productmanagement]
 auto_hashtags: true
 max_hashtags: 5
 ad: blueprint
 media: [slide-01.jpg, slide-02.jpg, slide-03.jpg, slide-04.jpg, slide-05.jpg, slide-06.jpg]
 slides:
-  - title: "The real cost of a connected device"
-    body: "Hardware is just the opening act."
-  - title: "1. Hardware (BOM)"
-    body: "The part everyone budgets. Usually the smallest surprise."
-  - title: "2. Connectivity"
-    body: "SIM, data plan, certification. Paid every month, for every device, for years."
-  - title: "3. Cloud & data"
-    body: "Storage, backups, monitoring. Grows with every device and every 'let's log everything'."
-  - title: "4. Updates & support"
-    body: "Security fixes for years. Field returns. Someone on call."
-  - title: "Plan it before you build it"
-    body: "DM BLUEPRINT and I'll show you how to price the whole ecosystem."
+  - title: "Реальна ціна підключеного пристрою"
+    body: "Залізо це лише розігрів."
+  - title: "1. Залізо (BOM)"
+    body: "Те, що всі закладають у бюджет. Зазвичай найменший сюрприз."
+  - title: "2. Звʼязок"
+    body: "SIM, тариф, сертифікація. Щомісяця, за кожен пристрій, роками."
+  - title: "3. Хмара і дані"
+    body: "Сховище, бекапи, моніторинг. Росте з кожним пристроєм і кожним \"давайте логувати все\"."
+  - title: "4. Оновлення і підтримка"
+    body: "Виправлення безпеки роками. Повернення з поля. Хтось на чергуванні."
+  - title: "Плануйте до того, як будувати"
+    body: "Пишіть ПЛАН у дірект, і я покажу, як порахувати всю екосистему."

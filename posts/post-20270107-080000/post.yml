@@ -1,25 +1,25 @@
 type: reel
-auto_publish: false
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  Your device sends data every second. Your cloud bill sends you to therapy. 💸
+  Пристрій шле дані щосекунди. Рахунок за хмару шле вас до психотерапевта. 💸
 
-  Hack: aggregate on the edge. Send averages, min/max and events, not every raw sample. Most fleets cut traffic 10x without losing anything they actually look at.
+  Лайфхак: агрегуйте на пристрої. Надсилайте середні, мін/макс і події, а не кожне сире вимірювання. Більшість флотів зменшує трафік у 10 разів і не втрачає нічого, на що реально дивляться.
 
-  Send this to your CFO. They'll finally like an engineer.
+  Надішліть своєму CFO. Він нарешті полюбить інженерів.
 hashtags: [iot, edgecomputing, embeddedsystems]
 auto_hashtags: true
 max_hashtags: 5
 media: [reel.mp4]
 video:
   voice: auto
-  label: "HACK #3"
+  label: "ЛАЙФХАК #3"
   ad: blueprint
   scenes:
-    - show: "Cloud bill bigger than your salary?"
-      say: "Your devices send data every second, and now the cloud bill is bigger than your salary."
-    - show: "Hack: aggregate on the edge"
-      say: "Hack number three. Aggregate on the device."
-    - show: "Send averages, min/max, events"
-      say: "Send averages, minimum, maximum, and real events. Not every raw sample."
-    - show: "10x less traffic"
-      say: "Most fleets cut traffic ten times. And nobody misses the raw data, because nobody looked at it anyway."
+    - show: "Рахунок за хмару більший за зарплату?"
+      say: "Ваші пристрої шлють дані щосекунди, і тепер рахунок за хмару більший за вашу зарплату."
+    - show: "Лайфхак: агрегація на пристрої"
+      say: "Лайфхак номер три. Агрегуйте дані на самому пристрої."
+    - show: "Середні, мін/макс, події"
+      say: "Надсилайте середні значення, мінімум, максимум і реальні події. А не кожне сире вимірювання."
+    - show: "Трафік у 10 разів менший"
+      say: "Більшість флотів зменшує трафік у десять разів. І ніхто не сумує за сирими даними, бо їх ніхто й не дивився."

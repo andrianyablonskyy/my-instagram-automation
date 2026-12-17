@@ -1,27 +1,27 @@
 type: reel
-auto_publish: false        # true = the scheduler publishes it at the time in the folder name
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  "It works on my desk" is not a release strategy. 🙃
+  "На моєму столі працює" це не стратегія релізу. 🙃
 
-  Hack: a hardware watchdog. If your firmware freezes, the watchdog reboots the device before the customer notices. Pet it only from the main loop, never from an interrupt, or it will happily watch your device stay dead.
+  Лайфхак: апаратний watchdog. Прошивка зависла? Watchdog перезавантажить пристрій раніше, ніж клієнт помітить. Скидайте його тільки з головного циклу, не з переривання, інакше він радісно стерегтиме мертвий пристрій.
 
-  Send this to whoever disabled the watchdog "for debugging" in 2021.
+  Надішліть тому, хто вимкнув watchdog "для дебагу" у 2021-му.
 hashtags: [embeddedsystems, firmware, iot]
 auto_hashtags: true
 max_hashtags: 5
 media: [reel.mp4]
 video:
   voice: auto
-  label: "HACK #2"
+  label: "ЛАЙФХАК #2"
   ad: ota-audit
   scenes:
-    - show: "Device froze in the field?"
-      say: "Your device froze in the field. Again. And the customer is three hundred kilometers away."
-    - show: "Hack: hardware watchdog"
-      say: "Hack number two. A hardware watchdog. Firmware stops responding, the watchdog reboots it."
-    - show: "Pet it only from the main loop"
-      say: "Pet it only from the main loop. Never from an interrupt."
-    - show: "Interrupt petting = zombie device"
-      say: "Otherwise your interrupt keeps it happy while the rest of the device is basically a zombie."
-    - show: "Log every watchdog reset"
-      say: "And log every watchdog reset. That's your free crash report."
+    - show: "Пристрій завис у полі?"
+      say: "Ваш пристрій знову завис у полі. А клієнт за триста кілометрів."
+    - show: "Лайфхак: апаратний watchdog"
+      say: "Лайфхак номер два. Апаратний watchdog. Прошивка не відповідає, і watchdog її перезавантажує."
+    - show: "Скидайте тільки з головного циклу"
+      say: "Скидайте його тільки з головного циклу. Ніколи з переривання."
+    - show: "Скидання з переривання = пристрій-зомбі"
+      say: "Інакше переривання тримає його задоволеним, поки решта пристрою вже фактично зомбі."
+    - show: "Логуйте кожне скидання"
+      say: "І записуйте кожне спрацювання watchdog. Це ваш безкоштовний звіт про збої."

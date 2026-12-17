@@ -1,38 +1,30 @@
-# First "foundation" post: who I am and what I solve. Publish with:
-#   git tag post-20261218-080000 && git push origin post-20261218-080000
+# Перший "фундаментальний" пост: хто я і яку проблему вирішую.
 type: carousel
-auto_publish: false        # true = the scheduler publishes it at the time in the folder name
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  Your prototype works? Congrats, you're 20% done. 🎉
+  Прототип працює? Вітаю, ви зробили 20% роботи. 🎉
 
-  The other 80%: updates that don't brick, security that isn't "password123", backups, and a way to actually make money after the sale.
+  Решта 80%: оновлення, які не перетворюють пристрій на цеглу, безпека складніша за "password123", бекапи і спосіб заробляти після продажу.
 
-  I build that whole ecosystem for medtech, automotive and IoT teams. Swipe, save, and send to the colleague who says "we'll add OTA later". 😅
+  Я будую всю цю екосистему для medtech, automotive та IoT. Гортайте, зберігайте і надішліть колезі, який каже "OTA додамо потім". 😅
 hashtags: [embeddedsystems, iot, softwarearchitecture]
 auto_hashtags: true
-ad: checklist          # built-in advert: offer id from config/brand.yml
+ad: checklist
 max_hashtags: 5
 dry_run: false
-media:
-  - slide-01.jpg
-  - slide-02.jpg
-  - slide-03.jpg
-  - slide-04.jpg
-  - slide-05.jpg
-  - slide-06.jpg
-  - slide-07.jpg
+media: [slide-01.jpg, slide-02.jpg, slide-03.jpg, slide-04.jpg, slide-05.jpg, slide-06.jpg, slide-07.jpg]
 slides:
-  - title: "Your prototype is 20% of the product"
-    body: "The other 80% decides if it survives in the field.  →"
-  - title: "1. Hardware & embedded"
-    body: "Pick parts you can still buy in 5 years.\nDesign for secure boot from day 1."
-  - title: "2. Connectivity"
-    body: "Cellular, BLE, Wi-Fi, LoRa?\nChoose by data volume, power and cost per device per year."
-  - title: "3. Security & OTA"
-    body: "Signed images, A/B partitions, staged rollout, automatic rollback.\nSBOM ready for EU CRA, FDA, UN R155/R156."
-  - title: "4. Data safety & reliability"
-    body: "Backups, telemetry, health monitoring.\nYou can't fix what you can't see."
-  - title: "5. Monetization"
-    body: "Subscriptions, features on demand, service contracts.\nThe device is the start of the revenue, not the end."
-  - title: "I design the whole ecosystem"
-    body: "MedTech · Automotive · Industrial IoT\nSave this and follow @andrian.yablonskyy"
+  - title: "Прототип це лише 20% продукту"
+    body: "Решта 80% вирішує, чи виживе він у полі."
+  - title: "1. Залізо і embedded"
+    body: "Обирайте компоненти, які можна купити і через 5 років.\nSecure boot закладайте з першого дня."
+  - title: "2. Звʼязок"
+    body: "Cellular, BLE, Wi-Fi, LoRa?\nОбирайте за обсягом даних, енергоспоживанням і ціною на пристрій на рік."
+  - title: "3. Безпека та OTA"
+    body: "Підписані образи, A/B розділи, поетапне розгортання, автоматичний відкат.\nSBOM для EU CRA, FDA, UN R155/R156."
+  - title: "4. Дані та надійність"
+    body: "Бекапи, телеметрія, моніторинг стану.\nНе можна полагодити те, чого не бачиш."
+  - title: "5. Монетизація"
+    body: "Підписки, функції на вимогу, сервісні контракти.\nПристрій це початок доходу, а не кінець."
+  - title: "Я проєктую всю екосистему"
+    body: "MedTech · Automotive · Industrial IoT\nЗбережіть і підпишіться на @andrian.yablonskyy"

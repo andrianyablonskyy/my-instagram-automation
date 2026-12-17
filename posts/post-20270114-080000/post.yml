@@ -1,25 +1,25 @@
 type: reel
-auto_publish: false
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  Shipping firmware with a debug port open is like leaving your house keys in the door with a note: "please don't". 🔑
+  Випустити прошивку з відкритим debug-портом це як залишити ключі в дверях із запискою "будь ласка, не треба". 🔑
 
-  Hack: lock JTAG/SWD in production and enable secure boot. Only signed firmware runs. Your intern's test build doesn't. Neither does a hacker's.
+  Лайфхак: заблокуйте JTAG/SWD у продакшні і ввімкніть secure boot. Запускається тільки підписана прошивка. Тестова збірка стажера ні. Хакерська теж ні.
 
-  Save it for your next production checklist.
+  Збережіть у свій чекліст перед продакшном.
 hashtags: [cybersecurity, embeddedsystems, firmware]
 auto_hashtags: true
 max_hashtags: 5
 media: [reel.mp4]
 video:
   voice: auto
-  label: "HACK #4"
+  label: "ЛАЙФХАК #4"
   ad: ota-audit
   scenes:
-    - show: "Debug port open in production?"
-      say: "You shipped your device with the debug port open. Congratulations. Anyone with a ten euro cable is now your admin."
-    - show: "Hack: lock JTAG/SWD"
-      say: "Hack number four. Lock the debug port in production."
-    - show: "Turn on secure boot"
-      say: "Then turn on secure boot. Only firmware signed with your key can run."
-    - show: "Keep the key off laptops"
-      say: "And keep that key in a hardware security module. Not on Dave's laptop."
+    - show: "Debug-порт відкритий у продакшні?"
+      say: "Ви випустили пристрій з відкритим debug-портом. Вітаю. Тепер будь-хто з кабелем за десять євро ваш адміністратор."
+    - show: "Лайфхак: блокуємо JTAG/SWD"
+      say: "Лайфхак номер чотири. Заблокуйте debug-порт у продакшні."
+    - show: "Вмикаємо secure boot"
+      say: "Потім увімкніть secure boot. Запускається тільки прошивка, підписана вашим ключем."
+    - show: "Ключ не на ноутбуці"
+      say: "І тримайте цей ключ в апаратному модулі безпеки. А не на ноутбуці Дениса."

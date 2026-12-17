@@ -16,56 +16,39 @@ theme:
   subtitle_text: "#FFFFFF"
   label_text: "#FFFFFF"
 
+# Language of posts, voiceover and subtitles.
+language: uk
+labels:
+  ad: "ПРАЦЮЙМО РАЗОМ"
+  swipe: "гортай →"
+
 # Captions: light, funny, max 500 characters including CTA and hashtags.
 caption_max_chars: 500
 tone: >-
-  Light and funny, like a senior engineer joking at the coffee machine. One hack per post.
-  Short sentences, self-irony about tech pain, zero corporate speak.
+  Українською. Легко і з гумором, як досвідчений інженер жартує біля кавомашини.
+  Один лайфхак на пост. Короткі речення, самоіронія про технічний біль, без канцеляриту.
+  Технічні терміни (OTA, SBOM, JTAG, MCU) залишаємо англійською.
 
 # Built-in advertising. Every post promotes one offer (rotating, or set `ad: <id>` in
 # post.yml): a CTA line in the caption and, for videos, a final "WORK WITH ME" scene.
 offers:
   - id: free-review
-    name: Free 20-min architecture review
-    caption_cta: "🎁 Free 20-min device architecture review. Link in bio."
-    video_show: "Free 20-min architecture review"
-    video_say: "Want me to roast your device architecture? Twenty minutes, free. Link in bio."
+    name: Безкоштовний 20-хвилинний розбір архітектури
+    caption_cta: "🎁 Безкоштовний 20-хвилинний розбір архітектури вашого пристрою. Посилання в профілі."
+    video_show: "Безкоштовний розбір архітектури, 20 хв"
+    video_say: "Хочете, щоб я підсмажив архітектуру вашого пристрою? Двадцять хвилин, безкоштовно. Посилання в профілі."
   - id: checklist
-    name: Connected Device Readiness Checklist (lead magnet)
-    caption_cta: "📋 Comment CHECKLIST and I'll DM you my device readiness checklist."
-    video_show: "Comment CHECKLIST"
-    video_say: "Comment checklist and I'll send you my device readiness checklist. Free. No spam. Mostly."
+    name: Чекліст готовності підключеного пристрою (лід-магніт)
+    caption_cta: "📋 Напишіть ЧЕКЛІСТ у коментарях, і я надішлю чекліст готовності пристрою в дірект."
+    video_show: "Напишіть ЧЕКЛІСТ у коментарях"
+    video_say: "Напишіть чекліст у коментарях, і я надішлю вам чекліст готовності пристрою. Безкоштовно. Без спаму. Майже."
   - id: ota-audit
-    name: OTA & security audit (fixed price, 2 weeks)
-    caption_cta: "🛡️ OTA & security audit for your devices in 2 weeks. DM AUDIT."
-    video_show: "OTA & security audit in 2 weeks"
-    video_say: "Not sure your updates are safe? I audit OTA and security in two weeks. DM me audit."
+    name: Аудит OTA та безпеки (фіксована ціна, 2 тижні)
+    caption_cta: "🛡️ Аудит OTA та безпеки ваших пристроїв за 2 тижні. Пишіть АУДИТ у дірект."
+    video_show: "Аудит OTA та безпеки за 2 тижні"
+    video_say: "Не впевнені, що ваші оновлення безпечні? Я перевірю OTA і безпеку за два тижні. Пишіть аудит у дірект."
   - id: blueprint
-    name: Ecosystem blueprint workshop
-    caption_cta: "🧭 From idea to device ecosystem plan in one workshop. DM BLUEPRINT."
-    video_show: "Idea to ecosystem plan in 1 workshop"
-    video_say: "Got a device idea and a nervous CFO? One workshop, full ecosystem plan. DM me blueprint."
-
-trends:
-  # Hashtags to analyse (Instagram allows 30 unique hashtag searches per 7 days,
-  # the code uses at most 10 per run, so keep this list short and stable).
-  hashtags:
-    - embeddedsystems
-    - iot
-    - softwarearchitecture
-    - medtech
-    - automotivesoftware
-    - cybersecurity
-    - softwaredefinedvehicle
-    - edgeai
-
-  # Instagram Business/Creator accounts to benchmark (business discovery).
-  # Verify each handle before adding it; unreadable handles are logged and skipped.
-  benchmark_accounts:
-    - bytebytego
-
-  # Used when trend analysis is unavailable.
-  fallback_hashtags:
-    - embeddedsystems
-    - iot
-    - softwarearchitecture
+    name: Воркшоп з архітектури екосистеми
+    caption_cta: "🧭 Від ідеї до плану екосистеми пристрою за один воркшоп. Пишіть ПЛАН у дірект."
+    video_show: "Від ідеї до плану екосистеми за 1 воркшоп"
+    video_say: "Є ідея пристрою і нервовий фінансовий директор? Один воркшоп, і у вас повний план екосистеми. Пишіть план у дірект."

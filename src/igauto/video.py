@@ -275,7 +275,8 @@ def prepare_audio(scenes: list[Scene], raw_specs: list[dict[str, Any]], mode: st
 
 # ------------------------------------------------------------------ frames
 class Renderer:
-    def __init__(self, label: str, handle: str):
+    def __init__(self, label: str, handle: str, ad_label: str = "WORK WITH ME"):
+        self.ad_label = screen_text(ad_label)
         self.bg = Image.new("RGB", (W, H))
         top, bot = BG_TOP, BG_BOTTOM
         grad = ImageDraw.Draw(self.bg)
@@ -296,7 +297,7 @@ class Renderer:
         if idx not in self.cache:
             img = self.bg.copy()
             d = ImageDraw.Draw(img)
-            tag = "WORK WITH ME" if sc.is_ad else self.label
+            tag = self.ad_label if sc.is_ad else self.label
             if tag:
                 tw = d.textlength(tag, font=self.f_label)
                 d.rounded_rectangle([80, 170, 80 + tw + 48, 240], 18,
@@ -371,7 +372,8 @@ def render_video(folder: Path, spec: dict[str, Any], config: dict[str, Any], out
                "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest",
                "-movflags", "+faststart", str(out)]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        renderer = Renderer(str(spec.get("label", "")), str(config.get("handle", "")))
+        renderer = Renderer(str(spec.get("label", "")), str(config.get("handle", "")),
+                            str((config.get("labels") or {}).get("ad", "WORK WITH ME")))
         try:
             ci = 0
             for f in range(int(total * FPS)):
