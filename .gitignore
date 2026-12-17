@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+new_token.txt
+.pytest_cache/
