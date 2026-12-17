@@ -41,6 +41,8 @@ from typing import Any
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+from . import visuals
+
 log = logging.getLogger(__name__)
 
 W, H, FPS = 1080, 1920, 30
@@ -219,6 +221,7 @@ class Scene:
     audio: Path | None = None
     words: list[tuple[str, float, float]] = field(default_factory=list)
     is_ad: bool = False
+    visual: dict[str, Any] | None = None
 
 
 def pick_offer(spec: dict[str, Any], config: dict[str, Any], post_id: str) -> dict[str, Any] | None:
@@ -239,8 +242,14 @@ def build_scenes(spec: dict[str, Any], offer: dict[str, Any] | None) -> list[Sce
     raw = list(spec.get("scenes") or [])
     if not raw:
         raise VideoError("video.scenes is empty")
+    for s in raw:
+        vis = s.get("visual")
+        if vis and str(vis.get("type", "")).lower() not in visuals.DRAWERS:
+            raise VideoError(f"Unknown visual type '{vis.get('type')}'. "
+                             f"Use one of: {', '.join(visuals.DRAWERS)}")
     scenes = [Scene(show=screen_text(str(s.get("show", ""))), say=str(s.get("say", "")).strip(),
-                    audio=Path(s["audio"]) if s.get("audio") else None) for s in raw]
+                    audio=Path(s["audio"]) if s.get("audio") else None,
+                    visual=s.get("visual")) for s in raw]
     if offer:
         scenes.append(Scene(show=screen_text(offer.get("video_show", offer.get("name", ""))),
                             say=str(offer.get("video_say", "")).strip(), is_ad=True))
@@ -324,6 +333,10 @@ class Renderer:
             y += 124
         # accent bar grows under the headline
         d.rectangle([80, y + 30, 80 + int(220 * ease), 44 + y], fill=HIGHLIGHT if sc.is_ad else ACCENT)
+        # animated infographic
+        if sc.visual:
+            pal = visuals.Palette(FG, ACCENT, MUTED, SUB_BG, BG_TOP)
+            visuals.draw_visual(d, sc.visual, local / max(sc.duration, 0.1), t, pal, font)
         # subtitles, active word highlighted
         if cue:
             self.subtitle(d, t, cue)
