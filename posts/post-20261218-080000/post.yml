@@ -1,6 +1,7 @@
 # First "foundation" post: who I am and what I solve. Publish with:
 #   git tag post-20261218-080000 && git push origin post-20261218-080000
 type: carousel
+auto_publish: false        # true = the scheduler publishes it at the time in the folder name
 caption: |
   Your prototype works? Congrats, you're 20% done. 🎉
 

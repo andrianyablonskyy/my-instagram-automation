@@ -1,0 +1,25 @@
+type: reel
+auto_publish: false
+caption: |
+  Shipping firmware with a debug port open is like leaving your house keys in the door with a note: "please don't". 🔑
+
+  Hack: lock JTAG/SWD in production and enable secure boot. Only signed firmware runs. Your intern's test build doesn't. Neither does a hacker's.
+
+  Save it for your next production checklist.
+hashtags: [cybersecurity, embeddedsystems, firmware]
+auto_hashtags: true
+max_hashtags: 5
+media: [reel.mp4]
+video:
+  voice: auto
+  label: "HACK #4"
+  ad: ota-audit
+  scenes:
+    - show: "Debug port open in production?"
+      say: "You shipped your device with the debug port open. Congratulations. Anyone with a ten euro cable is now your admin."
+    - show: "Hack: lock JTAG/SWD"
+      say: "Hack number four. Lock the debug port in production."
+    - show: "Turn on secure boot"
+      say: "Then turn on secure boot. Only firmware signed with your key can run."
+    - show: "Keep the key off laptops"
+      say: "And keep that key in a hardware security module. Not on Dave's laptop."

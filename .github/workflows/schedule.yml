@@ -1,0 +1,46 @@
+name: Publish scheduled posts
+
+# Every 15 minutes: posts with `auto_publish: true` whose post-YYYYMMDD-HHMMSS time
+# (in config/brand.yml timezone) has passed get a tag and are published.
+# Posts without auto_publish are only published when you create the branch/tag yourself.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # create the post-* tag
+  actions: write    # start the publish workflow
+
+concurrency:
+  group: instagram-schedule
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Find due posts
+        id: due
+        run: |
+          git ls-remote --tags origin 'refs/tags/post-*' | sed 's#.*refs/tags/##; s#\^{}##' | sort -u > "$RUNNER_TEMP/tagged.txt"
+          PYTHONPATH=src python -m igauto due --published "$RUNNER_TEMP/tagged.txt"
+      - name: Tag and publish
+        if: steps.due.outputs.due != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DUE: ${{ steps.due.outputs.due }}
+        run: |
+          for id in $DUE; do
+            # Tags pushed with GITHUB_TOKEN don't trigger workflows, so start publish explicitly.
+            git tag "$id" && git push origin "$id"
+            gh workflow run publish.yml --ref "$id" -f ref_name="$id" -f dry_run=false
+            echo "Scheduled publish of $id" >> "$GITHUB_STEP_SUMMARY"
+          done

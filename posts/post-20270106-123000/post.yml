@@ -1,0 +1,26 @@
+type: carousel
+auto_publish: false
+caption: |
+  The EU Cyber Resilience Act explained without a single lawyer joke. Well, one. ⚖️
+
+  If you sell connected devices in the EU, security updates, vulnerability handling and an SBOM stop being "nice to have". Swipe for the 30-second version.
+
+  Save it. Your compliance officer will ask next quarter.
+hashtags: [cybersecurity, iot, embeddedsystems]
+auto_hashtags: true
+max_hashtags: 5
+ad: checklist
+media: [slide-01.jpg, slide-02.jpg, slide-03.jpg, slide-04.jpg, slide-05.jpg, slide-06.jpg]
+slides:
+  - title: "EU Cyber Resilience Act in 30 seconds"
+    body: "For anyone who sells connected devices in the EU."
+  - title: "1. Secure by default"
+    body: "No default passwords. No open debug ports. Yes, that one too."
+  - title: "2. Security updates"
+    body: "You must be able to ship security fixes for the support period. OTA isn't optional anymore."
+  - title: "3. Vulnerability handling"
+    body: "A way to receive reports, fix them, and tell users. Actively exploited issues must be reported fast."
+  - title: "4. SBOM"
+    body: "Know every component in your firmware. Including that library from 2014."
+  - title: "Not ready yet?"
+    body: "Comment CHECKLIST and I'll send you my readiness checklist."

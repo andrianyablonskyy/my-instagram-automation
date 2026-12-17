@@ -214,6 +214,9 @@ git tag post-20261218-080000  (or create a branch with that name)
 
 Other workflows:
 
+- `schedule.yml`: every 15 minutes, publishes posts marked `auto_publish: true` once the time
+  in their folder name has passed (it creates the tag for you). See
+  [`docs/content-calendar.md`](docs/content-calendar.md).
 - `trends.yml`: weekly trend report, committed to `reports/`.
 - `token-refresh.yml`: refreshes the long-lived Instagram token before it expires.
 

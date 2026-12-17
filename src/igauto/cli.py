@@ -6,6 +6,7 @@ login            Verify the access token and print account info.
 trends           Run trend analysis and write reports/.
 render REF       Render the animated Reel of posts/REF if it has video: scenes.
 publish REF      Publish posts/REF (REF = post-YYYYMMDD-HHMMSS).
+due              List posts with auto_publish: true whose time has come (for the scheduler).
 refresh-token    Print a refreshed long-lived token to a file (for the refresh workflow).
 """
 
@@ -167,6 +168,38 @@ def cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def due_posts(now_utc, tz_name: str, published: set[str], max_age_h: float = 48) -> list[str]:
+    """Post ids with auto_publish: true, timestamp <= now and not older than max_age_h."""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo(tz_name)
+    out = []
+    for folder in sorted((ROOT / "posts").glob("post-*")):
+        try:
+            when = parse_ref(folder.name).replace(tzinfo=tz)
+            post = Post.load(folder)
+        except PostError as exc:
+            log.warning("%s skipped: %s", folder.name, exc)
+            continue
+        if not post.raw.get("auto_publish") or folder.name in published:
+            continue
+        if now_utc - timedelta(hours=max_age_h) <= when <= now_utc:
+            out.append(folder.name)
+    return out
+
+
+def cmd_due(args: argparse.Namespace) -> int:
+    from datetime import datetime, timezone
+
+    published = set(Path(args.published).read_text().split()) if args.published else set()
+    tz_name = load_config().get("timezone", "UTC")
+    ids = due_posts(datetime.now(timezone.utc), tz_name, published)
+    print("\n".join(ids))
+    set_output("due", " ".join(ids))
+    return 0
+
+
 def cmd_refresh_token(args: argparse.Namespace) -> int:
     token = os.environ.get("IG_ACCESS_TOKEN", "")
     if not token:
@@ -203,6 +236,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--skip-trends", action="store_true")
     p.set_defaults(func=cmd_publish)
+    du = sub.add_parser("due")
+    du.add_argument("--published", help="file with already tagged post ids, one per line")
+    du.set_defaults(func=cmd_due)
     r = sub.add_parser("refresh-token")
     r.add_argument("--out", default="new_token.txt")
     r.set_defaults(func=cmd_refresh_token)

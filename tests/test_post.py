@@ -85,3 +85,22 @@ def test_repo_posts_are_valid():
             continue  # media is rendered by the workflow
         for m in post.media:
             assert (folder / m).is_file(), f"{folder.name}: {m} missing"
+
+
+def test_due_posts(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+
+    from igauto import cli
+
+    posts = tmp_path / "posts"
+    for pid, auto in [("post-20261218-080000", True), ("post-20261218-090000", False),
+                      ("post-20261218-100000", True), ("post-20261210-080000", True),
+                      ("post-20261218-073000", True)]:
+        f = posts / pid
+        f.mkdir(parents=True)
+        (f / "post.yml").write_text(f"type: image\ncaption: x\nmedia: [a.jpg]\nauto_publish: {str(auto).lower()}\n")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    now = datetime(2026, 12, 18, 8, 30, tzinfo=timezone.utc)  # 09:30 in Berlin
+    due = cli.due_posts(now, "Europe/Berlin", {"post-20261218-073000"})
+    # 08:00 Berlin is due; 09:00 not auto; 10:00 in future; 10th too old; 07:30 already tagged
+    assert due == ["post-20261218-080000"]

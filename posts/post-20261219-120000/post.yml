@@ -1,6 +1,7 @@
 # Animated "hack" Reel, rendered automatically by the publish workflow:
 # your voice (ElevenLabs clone or your own recordings), burned-in subtitles, ad scene at the end.
 type: reel
+auto_publish: false        # true = the scheduler publishes it at the time in the folder name
 caption: |
   OTA update bricked half your fleet? Been there, cried there. 🫠
 

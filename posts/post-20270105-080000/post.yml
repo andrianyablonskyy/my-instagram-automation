@@ -1,0 +1,27 @@
+type: reel
+auto_publish: false        # true = the scheduler publishes it at the time in the folder name
+caption: |
+  "It works on my desk" is not a release strategy. 🙃
+
+  Hack: a hardware watchdog. If your firmware freezes, the watchdog reboots the device before the customer notices. Pet it only from the main loop, never from an interrupt, or it will happily watch your device stay dead.
+
+  Send this to whoever disabled the watchdog "for debugging" in 2021.
+hashtags: [embeddedsystems, firmware, iot]
+auto_hashtags: true
+max_hashtags: 5
+media: [reel.mp4]
+video:
+  voice: auto
+  label: "HACK #2"
+  ad: ota-audit
+  scenes:
+    - show: "Device froze in the field?"
+      say: "Your device froze in the field. Again. And the customer is three hundred kilometers away."
+    - show: "Hack: hardware watchdog"
+      say: "Hack number two. A hardware watchdog. Firmware stops responding, the watchdog reboots it."
+    - show: "Pet it only from the main loop"
+      say: "Pet it only from the main loop. Never from an interrupt."
+    - show: "Interrupt petting = zombie device"
+      say: "Otherwise your interrupt keeps it happy while the rest of the device is basically a zombie."
+    - show: "Log every watchdog reset"
+      say: "And log every watchdog reset. That's your free crash report."

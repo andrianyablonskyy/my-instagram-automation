@@ -1,6 +1,9 @@
 # Brand and trend-analysis settings used by the automation.
 handle: andrian.yablonskyy
 
+# Time zone of the post-YYYYMMDD-HHMMSS timestamps (used by the scheduler).
+timezone: Europe/Berlin
+
 # Captions: light, funny, max 500 characters including CTA and hashtags.
 caption_max_chars: 500
 tone: >-

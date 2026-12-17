@@ -26,6 +26,7 @@ git tag post-... && git push origin post-...      # publish
 | `max_hashtags` | Total cap (default 5) |
 | `cover` | Reel cover image (optional) |
 | `share_to_feed` | Reel also in the grid (default `true`) |
+| `auto_publish` | `true` = published automatically at the folder's time by `schedule.yml` (timezone from `config/brand.yml`); default: only when you create the tag |
 | `dry_run` | `true` = build everything, don't publish |
 | `slides` | `title`/`body` pairs rendered by `scripts/render_slides.py` |
 

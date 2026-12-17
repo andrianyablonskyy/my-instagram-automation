@@ -1,0 +1,25 @@
+type: reel
+auto_publish: false
+caption: |
+  Your device sends data every second. Your cloud bill sends you to therapy. 💸
+
+  Hack: aggregate on the edge. Send averages, min/max and events, not every raw sample. Most fleets cut traffic 10x without losing anything they actually look at.
+
+  Send this to your CFO. They'll finally like an engineer.
+hashtags: [iot, edgecomputing, embeddedsystems]
+auto_hashtags: true
+max_hashtags: 5
+media: [reel.mp4]
+video:
+  voice: auto
+  label: "HACK #3"
+  ad: blueprint
+  scenes:
+    - show: "Cloud bill bigger than your salary?"
+      say: "Your devices send data every second, and now the cloud bill is bigger than your salary."
+    - show: "Hack: aggregate on the edge"
+      say: "Hack number three. Aggregate on the device."
+    - show: "Send averages, min/max, events"
+      say: "Send averages, minimum, maximum, and real events. Not every raw sample."
+    - show: "10x less traffic"
+      say: "Most fleets cut traffic ten times. And nobody misses the raw data, because nobody looked at it anyway."

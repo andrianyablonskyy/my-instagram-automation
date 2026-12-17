@@ -1,0 +1,26 @@
+type: carousel
+auto_publish: false
+caption: |
+  "How much does a connected device cost?" The honest answer has more than one line. 🧾
+
+  Hardware is the part everyone budgets. Connectivity, cloud, updates and support are the parts that show up later with friends. Swipe before you sign the budget.
+
+  Send this to your CFO before they find out the hard way.
+hashtags: [iot, hardware, productmanagement]
+auto_hashtags: true
+max_hashtags: 5
+ad: blueprint
+media: [slide-01.jpg, slide-02.jpg, slide-03.jpg, slide-04.jpg, slide-05.jpg, slide-06.jpg]
+slides:
+  - title: "The real cost of a connected device"
+    body: "Hardware is just the opening act."
+  - title: "1. Hardware (BOM)"
+    body: "The part everyone budgets. Usually the smallest surprise."
+  - title: "2. Connectivity"
+    body: "SIM, data plan, certification. Paid every month, for every device, for years."
+  - title: "3. Cloud & data"
+    body: "Storage, backups, monitoring. Grows with every device and every 'let's log everything'."
+  - title: "4. Updates & support"
+    body: "Security fixes for years. Field returns. Someone on call."
+  - title: "Plan it before you build it"
+    body: "DM BLUEPRINT and I'll show you how to price the whole ecosystem."
