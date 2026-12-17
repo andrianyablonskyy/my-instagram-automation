@@ -1,6 +1,6 @@
 # Content calendar
 
-Times are Europe/Berlin (`timezone` in `config/brand.yml`). A post goes out when you create
+Times are Kyiv time (Europe/Kyiv) (`timezone` in `config/brand.yml`). A post goes out when you create
 its tag, or automatically at its time if `auto_publish: true` is set in its `post.yml`.
 
 | Post id | Format | Topic | Offer advertised |

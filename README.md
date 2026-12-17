@@ -154,7 +154,7 @@ highlights, and a monthly "what I fixed this month" Reel.
 | Story set | Daily, manual | Polls, Q&A, DM keyword prompts |
 | Collab or live | 1-2 per month | Growth spikes |
 
-Posting windows to start with: Tue-Thu 07:30-09:00 and 12:00-13:00 CET; adjust after 4
+Posting windows to start with: Tue-Thu 08:00-09:30 and 12:30-13:30 Kyiv time (Europe/Kyiv); adjust after 4
 weeks of insights.
 
 ## 7. KPIs
