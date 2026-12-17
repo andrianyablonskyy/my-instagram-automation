@@ -1,0 +1,45 @@
+name: Refresh Instagram token
+
+# Long-lived user tokens expire after ~60 days. This refreshes the token monthly and
+# stores it back into the IG_ACCESS_TOKEN secret. Needs GH_SECRETS_PAT: a fine-grained
+# personal access token for this repository with "Secrets: Read and write".
+# Not needed if you use a non-expiring System User token (see docs/setup.md).
+on:
+  schedule:
+    - cron: "0 5 1 * *"   # 1st of every month, 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Refresh token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+        run: |
+          PYTHONPATH=src python -m igauto refresh-token --out "$RUNNER_TEMP/new_token.txt"
+          echo "::add-mask::$(cat "$RUNNER_TEMP/new_token.txt")"
+      - name: Save new token to repository secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::GH_SECRETS_PAT is not set, cannot store the refreshed token."
+            exit 1
+          fi
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/new_token.txt"
+          rm -f "$RUNNER_TEMP/new_token.txt"

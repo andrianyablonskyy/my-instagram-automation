@@ -1,0 +1,40 @@
+# First "foundation" post: who I am and what I solve. Publish with:
+#   git tag post-20261218-080000 && git push origin post-20261218-080000
+type: carousel
+caption: |
+  Your device prototype is 20% of the product. Here's the other 80%. 👇
+
+  Most connected products don't fail in the lab. They fail in the field: no safe update path, weak security, lost data, no business model after the sale.
+
+  I'm Andrian. I design the whole ecosystem around a device, from hardware and firmware to connectivity, security, OTA, backups, reliability and monetization, for healthcare, automotive and industrial companies.
+
+  💾 Save this before your next design review.
+  📩 Send it to the person who owns your device roadmap.
+  💬 Comment "BLUEPRINT" and I'll send you my readiness checklist.
+hashtags: [embeddedsystems, iot, softwarearchitecture]
+auto_hashtags: true
+max_hashtags: 5
+dry_run: false
+media:
+  - slide-01.jpg
+  - slide-02.jpg
+  - slide-03.jpg
+  - slide-04.jpg
+  - slide-05.jpg
+  - slide-06.jpg
+  - slide-07.jpg
+slides:
+  - title: "Your prototype is 20% of the product"
+    body: "The other 80% decides if it survives in the field.  →"
+  - title: "1. Hardware & embedded"
+    body: "Pick parts you can still buy in 5 years.\nDesign for secure boot from day 1."
+  - title: "2. Connectivity"
+    body: "Cellular, BLE, Wi-Fi, LoRa?\nChoose by data volume, power and cost per device per year."
+  - title: "3. Security & OTA"
+    body: "Signed images, A/B partitions, staged rollout, automatic rollback.\nSBOM ready for EU CRA, FDA, UN R155/R156."
+  - title: "4. Data safety & reliability"
+    body: "Backups, telemetry, health monitoring.\nYou can't fix what you can't see."
+  - title: "5. Monetization"
+    body: "Subscriptions, features on demand, service contracts.\nThe device is the start of the revenue, not the end."
+  - title: "I design the whole ecosystem"
+    body: "MedTech · Automotive · Industrial IoT\nSave this and follow @andrian.yablonskyy"

@@ -1,0 +1,60 @@
+name: Publish Instagram post
+
+# Runs when a branch or tag named post-YYYYMMDD-HHMMSS is created.
+# The post content is read from posts/<ref name>/post.yml.
+on:
+  push:
+    branches: ["post-*"]
+    tags: ["post-*"]
+  workflow_dispatch:
+    inputs:
+      ref_name:
+        description: "Post id (post-YYYYMMDD-HHMMSS), folder under posts/"
+        required: true
+      dry_run:
+        description: "Build everything but don't publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only on creation of the branch/tag, not on later pushes to a post-* branch.
+    if: github.event_name == 'workflow_dispatch' || github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Login, analyse trends, publish
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          POST_REF: ${{ inputs.ref_name || github.ref_name }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: PYTHONPATH=src python -m igauto publish "$POST_REF" $DRY_RUN
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reports-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: ignore
