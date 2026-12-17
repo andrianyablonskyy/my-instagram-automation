@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - run: PYTHONPATH=src python -m pytest -q
+      - name: Validate all post folders
+        run: |
+          for d in posts/post-*/; do
+            id=$(basename "$d")
+            PYTHONPATH=src python -m igauto render "$id"   # silent render, no secrets in CI
+            PYTHONPATH=src MEDIA_BASE_URL=https://example.invalid \
+              python -m igauto publish "$id" --dry-run --skip-trends
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-previews
+          path: posts/*/*.mp4
+          if-no-files-found: ignore
