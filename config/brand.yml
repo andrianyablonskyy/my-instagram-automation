@@ -1,6 +1,36 @@
 # Brand and trend-analysis settings used by the automation.
 handle: andrian.yablonskyy
 
+# Captions: light, funny, max 500 characters including CTA and hashtags.
+caption_max_chars: 500
+tone: >-
+  Light and funny, like a senior engineer joking at the coffee machine. One hack per post.
+  Short sentences, self-irony about tech pain, zero corporate speak.
+
+# Built-in advertising. Every post promotes one offer (rotating, or set `ad: <id>` in
+# post.yml): a CTA line in the caption and, for videos, a final "WORK WITH ME" scene.
+offers:
+  - id: free-review
+    name: Free 20-min architecture review
+    caption_cta: "🎁 Free 20-min device architecture review. Link in bio."
+    video_show: "Free 20-min architecture review"
+    video_say: "Want me to roast your device architecture? Twenty minutes, free. Link in bio."
+  - id: checklist
+    name: Connected Device Readiness Checklist (lead magnet)
+    caption_cta: "📋 Comment CHECKLIST and I'll DM you my device readiness checklist."
+    video_show: "Comment CHECKLIST"
+    video_say: "Comment checklist and I'll send you my device readiness checklist. Free. No spam. Mostly."
+  - id: ota-audit
+    name: OTA & security audit (fixed price, 2 weeks)
+    caption_cta: "🛡️ OTA & security audit for your devices in 2 weeks. DM AUDIT."
+    video_show: "OTA & security audit in 2 weeks"
+    video_say: "Not sure your updates are safe? I audit OTA and security in two weeks. DM me audit."
+  - id: blueprint
+    name: Ecosystem blueprint workshop
+    caption_cta: "🧭 From idea to device ecosystem plan in one workshop. DM BLUEPRINT."
+    video_show: "Idea to ecosystem plan in 1 workshop"
+    video_say: "Got a device idea and a nervous CFO? One workshop, full ecosystem plan. DM me blueprint."
+
 trends:
   # Hashtags to analyse (Instagram allows 30 unique hashtag searches per 7 days,
   # the code uses at most 10 per run, so keep this list short and stable).

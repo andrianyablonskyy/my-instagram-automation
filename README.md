@@ -1,16 +1,18 @@
 # Personal brand automation: Andrian Yablonskyy (@andrian.yablonskyy)
 
-Goal: turn a personal brand into a steady pipeline of **consulting leads** for my firm's
-connected-product services (hardware, embedded, connectivity, security, OTA, data safety and
-backups, reliability, monetization), starting with Instagram and expanding to LinkedIn,
-YouTube Shorts, X and Threads.
+Goal: **grow an audience, advertise my firm's services inside every post, and sell
+consulting** for connected products (hardware, embedded, connectivity, security, OTA, data
+safety and backups, reliability, monetization). Content is automated: animated "hack" videos
+in my own voice with subtitles, and short funny captions (max 500 characters). Instagram
+first, then LinkedIn, YouTube Shorts, X and Threads.
 
 This repository holds two things:
 
 1. **The strategy** (this file, plus [`docs/research.md`](docs/research.md) and
    [`docs/profile.md`](docs/profile.md)).
 2. **The automation**: a GitHub Action that logs in to Instagram through the official
-   Instagram Graph API, analyses hashtag and competitor trends, and publishes a post every time
+   Instagram Graph API, renders animated Reels (voiceover, subtitles, built-in ad scene),
+   analyses hashtag and competitor trends, and publishes a post every time
    a branch or tag named `post-YYYYMMDD-HHMMSS` is created. Setup is in
    [`docs/setup.md`](docs/setup.md).
 
@@ -71,47 +73,89 @@ Full notes and the benchmark list are in [`docs/research.md`](docs/research.md).
   builds the face and personality and feeds LinkedIn and the website. Plan for cross-posting
   from day one.
 
-## 4. Content pillars
+## 4. The three engines: growth, built-in advertising, sales
 
-| # | Pillar | Share | Example post |
+Every post does all three jobs at once. No "pure ad" posts: the advert is built into
+useful, funny content.
+
+```
+ GROWTH                         BUILT-IN ADVERTISING                 SALES
+ animated "hack" Reels    ->    every video ends with a 3-5 s   ->   lead magnet / free review
+ with my voice + subtitles      "WORK WITH ME" scene, every          -> discovery call
+ shares, saves, follows         caption has one offer CTA            -> paid offer
+```
+
+### 4.1 Growth engine (reach and followers)
+
+| Lever | How |
+|---|---|
+| **Format** | Animated 20-40 s Reels: kinetic text, my own voice, burned-in subtitles (most people watch muted), one hack or trick per video |
+| **Hook in 1.5 s** | First scene = the pain as a joke: "Your OTA update bricked 10,000 devices? Happy Monday." |
+| **Series** | Numbered series people binge and follow for: `HACK #n` (embedded/IoT tricks), `ROAST MY ARCHITECTURE`, `REGULATION IN 30 S`, `COST OF A DEVICE` |
+| **Share triggers** | "Send this to the colleague who says *we'll add OTA later*". Sends are the strongest reach signal. |
+| **Save triggers** | Checklists, numbers, before/after; "save it before your next release Friday" |
+| **Collabs** | Collab Reels with embedded / medtech / automotive creators from [`docs/research.md`](docs/research.md) |
+| **Carousels** | 1 per week for saves and non-follower reach; same content becomes a LinkedIn PDF post |
+
+### 4.2 Built-in advertising (every post sells, softly)
+
+- Offers live in [`config/brand.yml`](config/brand.yml) under `offers:`. Each has a caption
+  CTA line and a video "ad scene" (short line on screen plus a voice line).
+- The automation adds the offer to **every** post: the CTA line goes into the caption (if it
+  fits 500 characters), and Reels get a final `WORK WITH ME` scene. Offers rotate
+  automatically, or a post can pick one with `ad: <offer id>` (or `ad: none`).
+- Mix: about 70% of posts advertise the free entry offers (free review, checklist), 30% the
+  paid ones (audit, workshop). The ad is never longer than 15% of the video.
+
+### 4.3 Sales engine (from follower to client)
+
+```
+Reel / carousel  ->  CTA: "Comment CHECKLIST" / "DM AUDIT" / "Link in bio"
+   -> DM keyword auto-reply (Instagram's built-in automated replies or a ManyChat-type tool)
+   -> lead magnet: Connected Device Readiness Checklist (email captured)
+   -> free 20-min architecture review ("I roast your device architecture")
+   -> paid offers:
+        1. OTA & security audit: fixed price, 2 weeks
+        2. Ecosystem blueprint workshop: stakeholders, requirements, roadmap
+        3. Fractional chief architect retainer
+        4. Team training: OTA, security, EU CRA readiness
+```
+
+Proof that sells: 3 anonymized case studies (video + carousel), client quotes as Stories
+highlights, and a monthly "what I fixed this month" Reel.
+
+## 5. Content style: animated hacks, my voice, funny captions
+
+| Rule | Detail |
+|---|---|
+| **Video** | Generated automatically from a short scene script in `post.yml`: animated headline per scene, progress bar, karaoke subtitles, ad scene at the end |
+| **Voice** | My own voice: an ElevenLabs clone of it (fully automatic), or my own recordings per scene. Native language versions possible with the multilingual model |
+| **Subtitles** | Always burned in (3 words at a time, current word highlighted) and saved as `.srt` |
+| **Tone** | Light and funny: a senior engineer joking at the coffee machine. Self-irony about tech pain, no corporate speak |
+| **Caption** | **500 characters max** including CTA and hashtags (enforced by the automation). Structure: joke hook, the hack in 2-3 sentences, save/share nudge, offer CTA, 3-5 hashtags |
+| **One idea** | One hack per post. If it needs two, it's two posts |
+
+**Content themes (what the hacks are about)**
+
+| # | Theme | Share | Example hook |
 |---|---|---|---|
-| 1 | **Ecosystem blueprints** | 30% | Carousel: "Anatomy of a connected medical device: 9 layers from sensor to billing" |
-| 2 | **Field stories & failures** | 20% | Reel: "The OTA update that almost recalled 10,000 cars" (anonymized) |
-| 3 | **Regulation made simple** | 15% | Carousel: "EU Cyber Resilience Act in 8 slides for product owners" |
-| 4 | **Business of devices** | 15% | Carousel: "5 ways to monetize a device after you sold it" (subscriptions, data, service) |
-| 5 | **Architect's mindset** | 10% | Reel: "How I turn a stakeholder wishlist into requirements in 1 workshop" |
-| 6 | **Behind the scenes / personal** | 10% | Photo: workshop with a client team, lab bench, conference talk |
+| 1 | OTA, firmware and reliability hacks | 30% | "Your OTA bricked 10k devices? Happy Monday." |
+| 2 | Security and regulation in 30 s (EU CRA, UN R155, FDA) | 20% | "Your device is illegal in the EU from 2027. Here's the 30-second fix list." |
+| 3 | Business of devices: cost, monetization, build vs. buy | 20% | "Your device makes money once. Here's how to make it pay monthly." |
+| 4 | Architect's life: stakeholders, requirements, workshops | 15% | "The CEO wants AI, the CFO wants cheap, the engineer wants Rust." |
+| 5 | Field stories and roasts | 15% | "Roast my architecture #3: a smart pill box with 4 clouds" |
 
-Every post ends with **one** call to action, rotating between: *save*, *send to your CTO*,
-*comment a keyword to get the checklist*, *book a 20-min architecture review (link in bio)*.
+## 6. Cadence
 
-## 5. Formats and cadence
-
-| Format | Per week | Why |
+| Format | Per week | Notes |
 |---|---|---|
-| Carousel (6-10 slides, 1080x1350) | 2 | Saves, non-follower reach, easy to repurpose to LinkedIn PDF posts |
-| Reel (15-45 s, face + whiteboard / diagram) | 2 | Shares, discovery, personality |
-| Single image / quote / photo | 1 | Consistency, personal touch |
-| Stories | Daily, manual | Polls, Q&A, behind the scenes, drive DMs |
+| Animated hack Reel | 3 | Fully automated: script in `post.yml` -> tag -> rendered and published |
+| Carousel | 1 | Saves, LinkedIn repurpose |
+| Story set | Daily, manual | Polls, Q&A, DM keyword prompts |
+| Collab or live | 1-2 per month | Growth spikes |
 
-Posting windows to start with: Tue-Thu 07:30-09:00 and 12:00-13:00 CET (European engineers
-and managers), adjust after 4 weeks from Instagram insights.
-
-## 6. Funnel and monetization
-
-```
-Reel / carousel (reach)  ->  profile + bio (positioning)  ->  link in bio
-     -> lead magnet: "Connected Device Readiness Checklist" (PDF, email capture)
-     -> DM keyword automation ("comment OTA")  ->  20-min architecture review call
-     -> paid offers:
-          1. Architecture review / audit (fixed price, 1-2 weeks)
-          2. Ecosystem blueprint workshop (stakeholders + requirements + roadmap)
-          3. Fractional chief architect retainer
-          4. Team training (OTA, security, CRA readiness)
-```
-
-Proof assets to build in parallel: 3 anonymized case studies, 1 public talk per quarter,
-testimonials, a simple landing page per offer.
+Posting windows to start with: Tue-Thu 07:30-09:00 and 12:00-13:00 CET; adjust after 4
+weeks of insights.
 
 ## 7. KPIs
 
@@ -121,6 +165,7 @@ testimonials, a simple landing page per offer.
 | Resonance | Saves + shares per post | >2% of reach |
 | Audience | Followers (quality > quantity) | +1,000 relevant |
 | Conversion | Profile visits -> link clicks | >5% |
+| Advertising | CTA actions (keyword comments + DMs + link clicks) per post | >10 |
 | Pipeline | Discovery calls booked | 6+ |
 | Revenue | Signed engagements | 1-2 |
 
@@ -131,8 +176,8 @@ monthly review.
 
 | Weeks | Focus |
 |---|---|
-| 1-2 | Switch account to Professional (Creator or Business), update bio and highlights ([`docs/profile.md`](docs/profile.md)), set up this repo's secrets, publish 6 "foundation" posts (who I am, what I solve, 4 blueprints). |
-| 3-6 | Run the 5-posts-per-week cadence. Test hooks: same topic, 2 hooks, compare. Launch the lead-magnet checklist. |
+| 1-2 | Switch account to Professional (Creator or Business), update bio and highlights ([`docs/profile.md`](docs/profile.md)), set up this repo's secrets, clone my voice in ElevenLabs, publish the intro carousel and the first 3 `HACK #n` Reels. |
+| 3-6 | Run 3 Reels + 1 carousel per week. Test hooks: same hack, 2 hooks, compare. Launch the checklist lead magnet and DM keyword replies. |
 | 7-10 | Double down on the 2 best pillars. Start LinkedIn cross-posting (same carousels as PDF). Collaborate with 2 creators from the benchmark list (collab posts, live). |
 | 11-13 | Add YouTube Shorts and Threads to the automation. Publish first case study. Review KPIs, adjust offers and pricing. |
 
@@ -159,9 +204,11 @@ git tag post-20261218-080000  (or create a branch with that name)
 .github/workflows/publish.yml
   1. Validate the ref name and find posts/post-20261218-080000/
   2. "Login": verify the Instagram access token and account (Graph API)
-  3. Trend analysis: hashtag top media + benchmark accounts -> reports/
-  4. Build the caption (+ best-performing hashtags if auto_hashtags: true)
-  5. Publish image / carousel / reel; skip if already published
+  3. Render the animated Reel if post.yml has video scenes:
+     voiceover (my cloned voice) + subtitles + ad scene -> reel.mp4 + reel.srt
+  4. Trend analysis: hashtag top media + benchmark accounts -> reports/
+  5. Build the caption (<= 500 chars: text + offer CTA + best hashtags)
+  6. Publish image / carousel / reel; skip if already published
   6. Job summary + report artifact
 ```
 
@@ -173,9 +220,10 @@ Other workflows:
 Quick start for a new post:
 
 ```bash
-python scripts/new_post.py --type carousel          # creates posts/post-<now>/
-# edit posts/post-<now>/post.yml, then render text slides to JPEG:
-python scripts/render_slides.py posts/post-<now>
+python scripts/new_post.py --type reel              # animated hack video (or carousel/image)
+# edit posts/post-<now>/post.yml (scenes + caption). Optional local preview:
+PYTHONPATH=src python -m igauto render post-<now>     # needs ffmpeg
+# carousels: python scripts/render_slides.py posts/post-<now>
 git add posts && git commit -m "Add post" && git push
 git tag post-<now> && git push origin post-<now>     # publishes
 ```

@@ -17,7 +17,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write   # to push rendered videos to the 'media' branch (public URLs for Instagram)
 
 concurrency:
   group: instagram-publish
@@ -38,7 +38,40 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Render animated video (voiceover + subtitles + ad scene)
+        id: render
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+          POST_REF: ${{ inputs.ref_name || github.ref_name }}
+        run: PYTHONPATH=src python -m igauto render "$POST_REF"
+
+      - name: Upload rendered media to the 'media' branch
+        if: steps.render.outputs.rendered == 'true' && vars.MEDIA_BASE_URL == ''
+        env:
+          POST_REF: ${{ inputs.ref_name || github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin media >/dev/null; then
+            git fetch --depth=1 origin media
+            git worktree add -B media "$RUNNER_TEMP/media" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/media"
+            git -C "$RUNNER_TEMP/media" checkout --orphan media
+            git -C "$RUNNER_TEMP/media" rm -rfq .
+          fi
+          mkdir -p "$RUNNER_TEMP/media/posts/$POST_REF"
+          cp -r "posts/$POST_REF/." "$RUNNER_TEMP/media/posts/$POST_REF/"
+          git -C "$RUNNER_TEMP/media" add "posts/$POST_REF"
+          git -C "$RUNNER_TEMP/media" commit -qm "Media for $POST_REF"
+          git -C "$RUNNER_TEMP/media" push origin media
+          echo "MEDIA_BASE_URL=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/media" >> "$GITHUB_ENV"
 
       - name: Login, analyse trends, publish
         env:
@@ -46,7 +79,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_API_HOST: ${{ vars.IG_API_HOST }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
-          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL || env.MEDIA_BASE_URL }}
           POST_REF: ${{ inputs.ref_name || github.ref_name }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: PYTHONPATH=src python -m igauto publish "$POST_REF" $DRY_RUN
@@ -56,5 +89,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: instagram-reports-${{ github.run_id }}
-          path: reports/
+          path: |
+            reports/
+            posts/*/*.mp4
+            posts/*/*.srt
           if-no-files-found: ignore

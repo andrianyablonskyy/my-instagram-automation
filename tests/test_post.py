@@ -80,6 +80,8 @@ def test_repo_posts_are_valid():
     for folder in sorted((ROOT / "posts").glob("post-*")):
         parse_ref(folder.name)
         post = Post.load(folder)
-        post.build_caption(["embeddedsystems"])
+        post.build_caption(["embeddedsystems"], max_chars=500)
+        if post.raw.get("video"):
+            continue  # media is rendered by the workflow
         for m in post.media:
             assert (folder / m).is_file(), f"{folder.name}: {m} missing"

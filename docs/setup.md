@@ -58,6 +58,9 @@ Repository → Settings → *Secrets and variables* → Actions.
 | `META_APP_ID` | Secret | for token refresh | App id |
 | `META_APP_SECRET` | Secret | for token refresh | App secret |
 | `GH_SECRETS_PAT` | Secret | for token refresh | Fine-grained PAT, this repo, *Secrets: read and write* |
+| `ELEVENLABS_API_KEY` | Secret | for your voice | ElevenLabs API key |
+| `ELEVENLABS_VOICE_ID` | Secret | for your voice | Id of your cloned voice |
+| `ELEVENLABS_MODEL_ID` | Variable | no | Default `eleven_multilingual_v2` (works for Ukrainian, English and more) |
 | `IG_API_HOST` | Variable | no | `graph.facebook.com` (default) or `graph.instagram.com` |
 | `IG_API_VERSION` | Variable | no | Default `v26.0` |
 | `MEDIA_BASE_URL` | Variable | no | Public base URL for media if the repo is private |
@@ -67,7 +70,22 @@ token with `instagram_business_basic` + `instagram_business_content_publish`. No
 is needed, but hashtag search and competitor discovery are not available, so trend analysis is
 skipped and `fallback_hashtags` from `config/brand.yml` are used.
 
-## 5. Test
+## 5. Your voice for the videos
+
+Pick one:
+
+- **Fully automatic (recommended):** create an ElevenLabs account (voice cloning needs a paid
+  plan), *Voices → Add voice → Instant/Professional voice clone*, upload 1-3 minutes of clean
+  recordings of yourself. Copy the voice id and an API key into the secrets above. Every
+  video's `say:` lines are then spoken in your voice, with word-level subtitle timing.
+- **Your own recordings:** record each scene (`scene1.mp3`, ...), put the files in the post
+  folder, set `audio:` per scene and `voice: files`. Subtitles are timed to the recording.
+- **Silent:** with no voice the video still renders with animated text and subtitles
+  (useful for previews; CI renders this way).
+
+Optional background music: add `music: music.mp3` under `video:` (use royalty-free tracks).
+
+## 6. Test
 
 1. Actions → *Publish Instagram post* → *Run workflow* with `ref_name=post-20261218-080000`
    and **dry run** checked. The job summary shows the login result, trend report and the
@@ -75,6 +93,9 @@ skipped and `fallback_hashtags` from `config/brand.yml` are used.
 2. Actions → *Weekly Instagram trend report* → *Run workflow*.
 3. Publish for real by creating the tag:
    `git tag post-20261218-080000 && git push origin post-20261218-080000`.
+
+Rendered videos are pushed to a `media` branch so Instagram can download them from a public
+URL. Preview renders from CI are attached to each workflow run as artifacts.
 
 ## Limits worth knowing
 

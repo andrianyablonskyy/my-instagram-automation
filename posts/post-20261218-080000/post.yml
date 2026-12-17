@@ -2,17 +2,14 @@
 #   git tag post-20261218-080000 && git push origin post-20261218-080000
 type: carousel
 caption: |
-  Your device prototype is 20% of the product. Here's the other 80%. 👇
+  Your prototype works? Congrats, you're 20% done. 🎉
 
-  Most connected products don't fail in the lab. They fail in the field: no safe update path, weak security, lost data, no business model after the sale.
+  The other 80%: updates that don't brick, security that isn't "password123", backups, and a way to actually make money after the sale.
 
-  I'm Andrian. I design the whole ecosystem around a device, from hardware and firmware to connectivity, security, OTA, backups, reliability and monetization, for healthcare, automotive and industrial companies.
-
-  💾 Save this before your next design review.
-  📩 Send it to the person who owns your device roadmap.
-  💬 Comment "BLUEPRINT" and I'll send you my readiness checklist.
+  I build that whole ecosystem for medtech, automotive and IoT teams. Swipe, save, and send to the colleague who says "we'll add OTA later". 😅
 hashtags: [embeddedsystems, iot, softwarearchitecture]
 auto_hashtags: true
+ad: checklist          # built-in advert: offer id from config/brand.yml
 max_hashtags: 5
 dry_run: false
 media:

@@ -63,6 +63,8 @@ class Post:
         media = [str(m) for m in (data.get("media") or [])]
         if not media:
             raise PostError("post.yml must list at least one file under 'media'")
+        if data.get("video") and ptype != "reel":
+            raise PostError("'video:' scenes are only supported for type 'reel'")
         if ptype == "image" and len(media) != 1:
             raise PostError("type 'image' needs exactly 1 media file (use 'carousel' for more)")
         if ptype == "carousel" and not 2 <= len(media) <= 10:
@@ -88,23 +90,38 @@ class Post:
         )
 
     # ---------------------------------------------------------------- caption
-    def build_caption(self, suggested: list[str] | None = None) -> tuple[str, list[str]]:
-        """Return (caption, hashtags used). Post hashtags first, then trend suggestions."""
-        tags: list[str] = []
+    def build_caption(self, suggested: list[str] | None = None, max_chars: int = CAPTION_LIMIT,
+                      cta: str | None = None) -> tuple[str, list[str]]:
+        """Return (caption, hashtags used).
+
+        The caption text must fit ``max_chars``. A call-to-action line (built-in advert) and
+        hashtags (post's own first, then trend suggestions) are only added while they fit.
+        """
+        max_chars = min(max_chars, CAPTION_LIMIT)
+        caption = self.caption
+        if len(caption) > max_chars:
+            raise PostError(f"Caption is {len(caption)} chars, the limit is {max_chars}. "
+                            "Keep it short and light.")
+        if cta and cta.strip() and cta.strip() not in caption:
+            with_cta = f"{caption}\n\n{cta.strip()}"
+            if len(with_cta) <= max_chars:
+                caption = with_cta
         extra = (suggested or []) if self.auto_hashtags else []
+        tags: list[str] = []
         for t in self.hashtags + extra:
             t = normalize_tag(t)
             if t and t not in tags:
                 tags.append(t)
         # Don't repeat hashtags already written inside the caption text.
-        in_text = {normalize_tag(t) for t in re.findall(r"#\w+", self.caption)}
+        in_text = {normalize_tag(t) for t in re.findall(r"#\w+", caption)}
         tags = [t for t in tags if t not in in_text][: max(0, self.max_hashtags - len(in_text))]
-        caption = self.caption
-        if tags:
-            caption += "\n\n" + " ".join(f"#{t}" for t in tags)
-        if len(caption) > CAPTION_LIMIT:
-            raise PostError(f"Caption is {len(caption)} chars, Instagram allows {CAPTION_LIMIT}")
-        return caption, tags
+        used: list[str] = []
+        for t in tags:
+            if len(caption) + len("\n\n") + len(" ".join(f"#{x}" for x in used + [t])) <= max_chars:
+                used.append(t)
+        if used:
+            caption += "\n\n" + " ".join(f"#{t}" for t in used)
+        return caption, used
 
     # ------------------------------------------------------------------ media
     def media_urls(self, repo_root: Path) -> list[str]:

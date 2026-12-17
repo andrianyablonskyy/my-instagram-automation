@@ -5,7 +5,8 @@ Creating a **branch or tag with the same name** publishes it
 (`.github/workflows/publish.yml`).
 
 ```bash
-python scripts/new_post.py --type carousel        # or image / reel
+python scripts/new_post.py --type reel            # or carousel / image
+PYTHONPATH=src python -m igauto render post-...   # optional local preview (needs ffmpeg)
 python scripts/render_slides.py posts/post-...    # text slides -> JPEG (carousels)
 git add posts && git commit -m "Add post" && git push
 git tag post-... && git push origin post-...      # publish
@@ -16,7 +17,9 @@ git tag post-... && git push origin post-...      # publish
 | Field | Meaning |
 |---|---|
 | `type` | `image`, `carousel` (2-10 items) or `reel` |
-| `caption` | Text; first line is the hook. Use `|` block style so `#` isn't read as a YAML comment |
+| `caption` | Light, funny, first line is the hook. **Max 500 characters** including the offer CTA and hashtags (configurable as `caption_max_chars` in `config/brand.yml`). Use `|` block style so `#` isn't read as a YAML comment |
+| `ad` | Offer to advertise: id from `config/brand.yml`, `auto` (rotate, default) or `none` |
+| `video` | Reels only: `voice`, `label`, `ad`, `music`, `scenes` (`show` = on-screen text, `say` = voiceover line, `audio` = recording). Rendered to `media[0]` if that file is missing |
 | `media` | File names in the folder (or full https URLs) |
 | `hashtags` | Hashtags always used |
 | `auto_hashtags` | Add best hashtags from the trend analysis (default `true`) |

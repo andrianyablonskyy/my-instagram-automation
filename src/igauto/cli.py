@@ -4,6 +4,7 @@ Commands
 --------
 login            Verify the access token and print account info.
 trends           Run trend analysis and write reports/.
+render REF       Render the animated Reel of posts/REF if it has video: scenes.
 publish REF      Publish posts/REF (REF = post-YYYYMMDD-HHMMSS).
 refresh-token    Print a refreshed long-lived token to a file (for the refresh workflow).
 """
@@ -23,6 +24,7 @@ from . import trends as trends_mod
 from .graph import GraphClient, GraphError, refresh_long_lived_token
 from .post import Post, PostError, parse_ref
 from .publish import already_published, check_urls, publish
+from .video import VideoError, pick_offer, render_video
 
 log = logging.getLogger("igauto")
 ROOT = Path(os.environ.get("GITHUB_WORKSPACE", Path.cwd()))
@@ -81,6 +83,32 @@ def cmd_trends(_: argparse.Namespace) -> int:
     return 0
 
 
+def post_offer(post: Post, config: dict) -> dict | None:
+    """Offer advertised by this post (video.ad, else top-level ad, default auto rotation)."""
+    ad = (post.raw.get("video") or {}).get("ad", post.raw.get("ad", "auto"))
+    return pick_offer({"ad": ad}, config, post.post_id)
+
+
+def cmd_render(args: argparse.Namespace) -> int:
+    parse_ref(args.ref)
+    post = Post.load(ROOT / "posts" / args.ref)
+    spec = post.raw.get("video")
+    out = post.folder / post.media[0]
+    if not spec:
+        print("No video: scenes in post.yml, nothing to render.")
+        set_output("rendered", "false")
+        return 0
+    if out.is_file() and not args.force:
+        print(f"{out.relative_to(ROOT)} already exists (use --force to re-render).")
+        set_output("rendered", "false")
+        return 0
+    spec = dict(spec, ad=spec.get("ad", post.raw.get("ad", "auto")))
+    render_video(post.folder, spec, load_config(), out)
+    summary(f"🎬 Rendered {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB) + subtitles .srt")
+    set_output("rendered", "true")
+    return 0
+
+
 def cmd_publish(args: argparse.Namespace) -> int:
     ref = args.ref
     when = parse_ref(ref)
@@ -101,13 +129,19 @@ def cmd_publish(args: argparse.Namespace) -> int:
     if not suggested:
         suggested = load_config().get("trends", {}).get("fallback_hashtags", [])
 
-    caption, tags = post.build_caption(suggested)
+    config = load_config()
+    offer = post_offer(post, config)
+    caption, tags = post.build_caption(
+        suggested, max_chars=int(config.get("caption_max_chars", 500)),
+        cta=offer.get("caption_cta") if offer else None)
     media_urls = post.media_urls(ROOT)
     cover_url = post.cover_url(ROOT)
 
     summary(f"### Post {ref} ({when:%Y-%m-%d %H:%M:%S})\n\n"
             f"- type: **{post.type}**, media: {len(media_urls)}\n"
             f"- hashtags: {' '.join('#' + t for t in tags) or '-'}\n"
+            f"- advertised offer: {offer.get('id') if offer else '-'}\n"
+            f"- caption length: {len(caption)}\n"
             f"- dry run: **{dry_run}**\n\n```text\n{caption}\n```\n")
 
     if dry_run:
@@ -160,6 +194,10 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("login").set_defaults(func=cmd_login)
     sub.add_parser("trends").set_defaults(func=cmd_trends)
+    rd = sub.add_parser("render")
+    rd.add_argument("ref")
+    rd.add_argument("--force", action="store_true")
+    rd.set_defaults(func=cmd_render)
     p = sub.add_parser("publish")
     p.add_argument("ref", help="post-YYYYMMDD-HHMMSS")
     p.add_argument("--dry-run", action="store_true")
@@ -171,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except (GraphError, PostError) as exc:
+    except (GraphError, PostError, VideoError) as exc:
         summary(f"❌ {exc}")
         return 1
 

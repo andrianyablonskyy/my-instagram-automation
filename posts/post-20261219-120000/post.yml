@@ -1,0 +1,30 @@
+# Animated "hack" Reel, rendered automatically by the publish workflow:
+# your voice (ElevenLabs clone or your own recordings), burned-in subtitles, ad scene at the end.
+type: reel
+caption: |
+  OTA update bricked half your fleet? Been there, cried there. 🫠
+
+  Hack: A/B partitions. Update one slot, keep the other as a parachute. Boot fails? Device jumps back to the old version like nothing happened.
+
+  Save it before your next release Friday. 😉
+hashtags: [embeddedsystems, iot, firmware]
+auto_hashtags: true
+max_hashtags: 5
+dry_run: false
+media: [reel.mp4]          # rendered from the scenes below if the file is missing
+share_to_feed: true
+video:
+  voice: auto              # elevenlabs if ELEVENLABS_* secrets exist, else files, else silent
+  label: "HACK #1"
+  ad: free-review          # built-in advert at the end (offer id from config/brand.yml)
+  scenes:
+    - show: "Your OTA update bricked 10,000 devices?"
+      say: "So your OTA update just bricked ten thousand devices. Happy Monday."
+    - show: "Hack: A/B partitions"
+      say: "Here's the hack. Two firmware slots. A and B."
+    - show: "Update B. Keep A as a parachute."
+      say: "You update slot B, and keep slot A as your parachute."
+    - show: "Boot fails? Roll back."
+      say: "New version doesn't boot? The bootloader jumps back to A. Nobody notices. Nobody gets fired."
+    - show: "Bonus: staged rollout 1% → 10% → 100%"
+      say: "Bonus hack. Roll out to one percent first. Then ten. Then everyone."

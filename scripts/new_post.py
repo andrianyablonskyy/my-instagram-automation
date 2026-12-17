@@ -14,12 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = {
     "carousel": """type: carousel
 caption: |
-  Your prototype is 20% of the product. Here's the other 80%. 👇
+  Joke hook. 👇
 
-  Write the value of the post here, 3-6 short lines.
+  The value in 2-4 short lines. Max 500 characters in total, light and funny.
 
-  💾 Save this for your next design review.
-  📩 Send it to the person who owns your device roadmap.
+  💾 Save · 📩 Send to the colleague who needs it
 hashtags: [embeddedsystems, iot]
 auto_hashtags: true   # add best hashtags from the trend analysis
 max_hashtags: 5
@@ -49,16 +48,28 @@ media: [image.jpg]
 """,
     "reel": """type: reel
 caption: |
-  Hook line here (also say it in the first 2 seconds of the video).
+  Joke hook about the pain. 🫠
 
-  💾 Save · 📩 Share
-hashtags: [embeddedsystems]
+  The hack in 2-3 short sentences.
+
+  Save it before your next release Friday. 😉
+hashtags: [embeddedsystems, iot]
 auto_hashtags: true
 max_hashtags: 5
 dry_run: false
-media: [reel.mp4]        # 9:16, H.264, AAC, 3-90 s
-# cover: cover.jpg
+media: [reel.mp4]          # rendered from the scenes below if missing
 share_to_feed: true
+video:
+  voice: auto              # elevenlabs (your cloned voice) | files | none
+  label: "HACK #N"
+  ad: auto                 # offer id from config/brand.yml, auto or none
+  scenes:
+    - show: "The pain, as a question?"
+      say: "The pain, said like a joke."
+    - show: "Hack: the trick"
+      say: "Here's the hack."
+    - show: "Why it works"
+      say: "One sentence on why it works."
 """,
 }
 
