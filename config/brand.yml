@@ -4,6 +4,18 @@ handle: andrian.yablonskyy
 # Time zone of the post-YYYYMMDD-HHMMSS timestamps (used by the scheduler).
 timezone: Europe/Kyiv
 
+# Visual identity: "Clean Lab" (off-white, charcoal, electric orange). RGB hex.
+theme:
+  bg_top: "#F6F4EF"
+  bg_bottom: "#E8E5DE"
+  text: "#1C1E24"
+  accent: "#FF5C00"
+  highlight: "#FF5C00"
+  muted: "#6B6F78"
+  subtitle_bg: "#1C1E24"
+  subtitle_text: "#FFFFFF"
+  label_text: "#FFFFFF"
+
 # Captions: light, funny, max 500 characters including CTA and hashtags.
 caption_max_chars: 500
 tone: >-

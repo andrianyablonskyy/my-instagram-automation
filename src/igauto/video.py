@@ -55,8 +55,33 @@ FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/Library/Fonts", "C:/Windows/F
 ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
 
 
+LABEL_FG = BG_TOP
+
+
 class VideoError(RuntimeError):
     pass
+
+
+def hex_rgb(value: str) -> tuple[int, int, int]:
+    v = value.lstrip("#")
+    return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+
+
+def apply_theme(theme: dict[str, str] | None) -> None:
+    """Override the module colors from config/brand.yml `theme:`."""
+    global BG_TOP, BG_BOTTOM, FG, ACCENT, MUTED, SUB_BG, SUB_FG, HIGHLIGHT, LABEL_FG
+    if not theme:
+        return
+    t = {k: hex_rgb(v) for k, v in theme.items()}
+    BG_TOP = t.get("bg_top", BG_TOP)
+    BG_BOTTOM = t.get("bg_bottom", BG_BOTTOM)
+    FG = t.get("text", FG)
+    ACCENT = t.get("accent", ACCENT)
+    HIGHLIGHT = t.get("highlight", HIGHLIGHT)
+    MUTED = t.get("muted", MUTED)
+    SUB_BG = t.get("subtitle_bg", SUB_BG)
+    SUB_FG = t.get("subtitle_text", SUB_FG)
+    LABEL_FG = t.get("label_text", BG_TOP)
 
 
 # ----------------------------------------------------------------- helpers
@@ -276,7 +301,7 @@ class Renderer:
                 tw = d.textlength(tag, font=self.f_label)
                 d.rounded_rectangle([80, 170, 80 + tw + 48, 240], 18,
                                     fill=HIGHLIGHT if sc.is_ad else ACCENT)
-                d.text((104, 205), tag, font=self.f_label, fill=BG_TOP, anchor="lm")
+                d.text((104, 205), tag, font=self.f_label, fill=LABEL_FG, anchor="lm")
             self.cache[idx] = img
         return self.cache[idx]
 
@@ -324,6 +349,7 @@ class Renderer:
 
 def render_video(folder: Path, spec: dict[str, Any], config: dict[str, Any], out: Path) -> Path:
     """Render ``out`` (MP4) and ``out.with_suffix('.srt')``. Returns the MP4 path."""
+    apply_theme(config.get("theme"))
     offer = pick_offer(spec, config, folder.name)
     scenes = build_scenes(spec, offer)
     raw = list(spec.get("scenes") or [])

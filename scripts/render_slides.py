@@ -21,6 +21,20 @@ MUTED = (140, 155, 175)
 FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/Library/Fonts", "C:/Windows/Fonts"]
 
 
+def hex_rgb(v: str) -> tuple:
+    v = v.lstrip("#")
+    return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def apply_theme(theme: dict | None) -> None:
+    global BG, FG, ACCENT, MUTED
+    if theme:
+        BG = hex_rgb(theme.get("bg_top", "#0E1726"))
+        FG = hex_rgb(theme.get("text", "#F0F4F8"))
+        ACCENT = hex_rgb(theme.get("accent", "#00B4D8"))
+        MUTED = hex_rgb(theme.get("muted", "#8C9BAF"))
+
+
 def font(bold: bool, size: int) -> ImageFont.FreeTypeFont:
     names = ["DejaVuSans-Bold.ttf", "Arial Bold.ttf", "arialbd.ttf"] if bold else \
             ["DejaVuSans.ttf", "Arial.ttf", "arial.ttf"]
@@ -66,7 +80,9 @@ def main() -> None:
     if len(media) < len(slides):
         sys.exit(f"media: lists {len(media)} files but there are {len(slides)} slides")
     cfg = Path(__file__).resolve().parent.parent / "config" / "brand.yml"
-    handle = (yaml.safe_load(cfg.read_text()) or {}).get("handle", "") if cfg.is_file() else ""
+    conf = (yaml.safe_load(cfg.read_text()) or {}) if cfg.is_file() else {}
+    handle = conf.get("handle", "")
+    apply_theme(conf.get("theme"))
     for i, (slide, name) in enumerate(zip(slides, media), 1):
         render(slide, i, len(slides), handle, folder / name)
         print("wrote", folder / name)
