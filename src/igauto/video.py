@@ -41,12 +41,15 @@ from typing import Any
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+from . import visuals
+
 log = logging.getLogger(__name__)
 
 W, H, FPS = 1080, 1920, 30
 BG_TOP, BG_BOTTOM = (10, 18, 32), (22, 40, 66)
 FG, ACCENT, MUTED, SUB_BG = (240, 244, 248), (0, 190, 225), (140, 155, 175), (0, 0, 0)
 HIGHLIGHT = (255, 214, 0)
+SUB_FG = (240, 244, 248)
 GAP_S = 0.35                       # pause after each scene
 WORDS_PER_SECOND = 2.6             # for silent videos
 SUB_WORDS = 3                      # words per subtitle cue
@@ -54,8 +57,33 @@ FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/Library/Fonts", "C:/Windows/F
 ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
 
 
+LABEL_FG = BG_TOP
+
+
 class VideoError(RuntimeError):
     pass
+
+
+def hex_rgb(value: str) -> tuple[int, int, int]:
+    v = value.lstrip("#")
+    return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+
+
+def apply_theme(theme: dict[str, str] | None) -> None:
+    """Override the module colors from config/brand.yml `theme:`."""
+    global BG_TOP, BG_BOTTOM, FG, ACCENT, MUTED, SUB_BG, SUB_FG, HIGHLIGHT, LABEL_FG
+    if not theme:
+        return
+    t = {k: hex_rgb(v) for k, v in theme.items()}
+    BG_TOP = t.get("bg_top", BG_TOP)
+    BG_BOTTOM = t.get("bg_bottom", BG_BOTTOM)
+    FG = t.get("text", FG)
+    ACCENT = t.get("accent", ACCENT)
+    HIGHLIGHT = t.get("highlight", HIGHLIGHT)
+    MUTED = t.get("muted", MUTED)
+    SUB_BG = t.get("subtitle_bg", SUB_BG)
+    SUB_FG = t.get("subtitle_text", SUB_FG)
+    LABEL_FG = t.get("label_text", BG_TOP)
 
 
 # ----------------------------------------------------------------- helpers
@@ -193,6 +221,7 @@ class Scene:
     audio: Path | None = None
     words: list[tuple[str, float, float]] = field(default_factory=list)
     is_ad: bool = False
+    visual: dict[str, Any] | None = None
 
 
 def pick_offer(spec: dict[str, Any], config: dict[str, Any], post_id: str) -> dict[str, Any] | None:
@@ -213,8 +242,14 @@ def build_scenes(spec: dict[str, Any], offer: dict[str, Any] | None) -> list[Sce
     raw = list(spec.get("scenes") or [])
     if not raw:
         raise VideoError("video.scenes is empty")
+    for s in raw:
+        vis = s.get("visual")
+        if vis and str(vis.get("type", "")).lower() not in visuals.DRAWERS:
+            raise VideoError(f"Unknown visual type '{vis.get('type')}'. "
+                             f"Use one of: {', '.join(visuals.DRAWERS)}")
     scenes = [Scene(show=screen_text(str(s.get("show", ""))), say=str(s.get("say", "")).strip(),
-                    audio=Path(s["audio"]) if s.get("audio") else None) for s in raw]
+                    audio=Path(s["audio"]) if s.get("audio") else None,
+                    visual=s.get("visual")) for s in raw]
     if offer:
         scenes.append(Scene(show=screen_text(offer.get("video_show", offer.get("name", ""))),
                             say=str(offer.get("video_say", "")).strip(), is_ad=True))
@@ -249,7 +284,8 @@ def prepare_audio(scenes: list[Scene], raw_specs: list[dict[str, Any]], mode: st
 
 # ------------------------------------------------------------------ frames
 class Renderer:
-    def __init__(self, label: str, handle: str):
+    def __init__(self, label: str, handle: str, ad_label: str = "WORK WITH ME"):
+        self.ad_label = screen_text(ad_label)
         self.bg = Image.new("RGB", (W, H))
         top, bot = BG_TOP, BG_BOTTOM
         grad = ImageDraw.Draw(self.bg)
@@ -270,12 +306,12 @@ class Renderer:
         if idx not in self.cache:
             img = self.bg.copy()
             d = ImageDraw.Draw(img)
-            tag = "WORK WITH ME" if sc.is_ad else self.label
+            tag = self.ad_label if sc.is_ad else self.label
             if tag:
                 tw = d.textlength(tag, font=self.f_label)
                 d.rounded_rectangle([80, 170, 80 + tw + 48, 240], 18,
                                     fill=HIGHLIGHT if sc.is_ad else ACCENT)
-                d.text((104, 205), tag, font=self.f_label, fill=BG_TOP, anchor="lm")
+                d.text((104, 205), tag, font=self.f_label, fill=LABEL_FG, anchor="lm")
             self.cache[idx] = img
         return self.cache[idx]
 
@@ -297,6 +333,10 @@ class Renderer:
             y += 124
         # accent bar grows under the headline
         d.rectangle([80, y + 30, 80 + int(220 * ease), 44 + y], fill=HIGHLIGHT if sc.is_ad else ACCENT)
+        # animated infographic
+        if sc.visual:
+            pal = visuals.Palette(FG, ACCENT, MUTED, SUB_BG, BG_TOP)
+            visuals.draw_visual(d, sc.visual, local / max(sc.duration, 0.1), t, pal, font)
         # subtitles, active word highlighted
         if cue:
             self.subtitle(d, t, cue)
@@ -317,12 +357,13 @@ class Renderer:
         x, y = (W - total_w) / 2, 1380
         d.rounded_rectangle([x - 36, y - 26, x + total_w + 36, y + 100], 24, fill=SUB_BG)
         for (w, s, e), wd in zip(words, widths):
-            d.text((x, y), w, font=fnt, fill=HIGHLIGHT if s <= t < e + 0.05 else FG)
+            d.text((x, y), w, font=fnt, fill=HIGHLIGHT if s <= t < e + 0.05 else SUB_FG)
             x += wd + space
 
 
 def render_video(folder: Path, spec: dict[str, Any], config: dict[str, Any], out: Path) -> Path:
     """Render ``out`` (MP4) and ``out.with_suffix('.srt')``. Returns the MP4 path."""
+    apply_theme(config.get("theme"))
     offer = pick_offer(spec, config, folder.name)
     scenes = build_scenes(spec, offer)
     raw = list(spec.get("scenes") or [])
@@ -344,7 +385,8 @@ def render_video(folder: Path, spec: dict[str, Any], config: dict[str, Any], out
                "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest",
                "-movflags", "+faststart", str(out)]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        renderer = Renderer(str(spec.get("label", "")), str(config.get("handle", "")))
+        renderer = Renderer(str(spec.get("label", "")), str(config.get("handle", "")),
+                            str((config.get("labels") or {}).get("ad", "WORK WITH ME")))
         try:
             ci = 0
             for f in range(int(total * FPS)):

@@ -1,30 +1,35 @@
-# Animated "hack" Reel, rendered automatically by the publish workflow:
-# your voice (ElevenLabs clone or your own recordings), burned-in subtitles, ad scene at the end.
+# Анімований Reel-лайфхак: ваш голос, субтитри, рекламна сцена в кінці.
 type: reel
+auto_publish: false        # true = опублікувати автоматично в час з назви папки
 caption: |
-  OTA update bricked half your fleet? Been there, cried there. 🫠
+  OTA-оновлення перетворило пів флоту на цеглу? Плавали, знаємо. 🫠
 
-  Hack: A/B partitions. Update one slot, keep the other as a parachute. Boot fails? Device jumps back to the old version like nothing happened.
+  Лайфхак: A/B розділи. Оновлюєте один слот, другий тримаєте як парашут. Нова прошивка не завантажилась? Пристрій повертається на стару версію, ніби нічого й не було.
 
-  Save it before your next release Friday. 😉
+  Збережіть перед наступним релізом у пʼятницю. 😉
 hashtags: [embeddedsystems, iot, firmware]
 auto_hashtags: true
 max_hashtags: 5
 dry_run: false
-media: [reel.mp4]          # rendered from the scenes below if the file is missing
+media: [reel.mp4]          # рендериться зі сцен нижче, якщо файлу немає
 share_to_feed: true
 video:
-  voice: auto              # elevenlabs if ELEVENLABS_* secrets exist, else files, else silent
-  label: "HACK #1"
-  ad: free-review          # built-in advert at the end (offer id from config/brand.yml)
+  voice: auto              # elevenlabs (ваш клонований голос) | files | none
+  label: "ЛАЙФХАК #1"
+  ad: free-review
   scenes:
-    - show: "Your OTA update bricked 10,000 devices?"
-      say: "So your OTA update just bricked ten thousand devices. Happy Monday."
-    - show: "Hack: A/B partitions"
-      say: "Here's the hack. Two firmware slots. A and B."
-    - show: "Update B. Keep A as a parachute."
-      say: "You update slot B, and keep slot A as your parachute."
-    - show: "Boot fails? Roll back."
-      say: "New version doesn't boot? The bootloader jumps back to A. Nobody notices. Nobody gets fired."
-    - show: "Bonus: staged rollout 1% → 10% → 100%"
-      say: "Bonus hack. Roll out to one percent first. Then ten. Then everyone."
+    - show: "OTA-оновлення вбило 10 000 пристроїв?"
+      say: "Отже, ваше оновлення щойно перетворило десять тисяч пристроїв на цеглу. Чудовий понеділок."
+      visual: {type: devices, count: 24, dead: 0.5}
+    - show: "Лайфхак: A/B розділи"
+      say: "Ось лайфхак. Два слоти для прошивки. A і B."
+      visual: {type: slots}
+    - show: "Оновлюємо B. A залишаємо як парашут."
+      say: "Оновлюєте слот B, а слот A залишаєте як парашут."
+      visual: {type: slots}
+    - show: "Не завантажилось? Відкат."
+      say: "Нова версія не стартує? Завантажувач повертається на A. Ніхто не помітить. Нікого не звільнять."
+      visual: {type: slots, fail: true}
+    - show: "Бонус: розгортання 1% → 10% → 100%"
+      say: "Бонусний лайфхак. Спочатку один відсоток пристроїв. Потім десять. Потім усі."
+      visual: {type: bars, items: [["1%", 1], ["10%", 10], ["100%", 100]], unit: "%"}

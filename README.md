@@ -154,7 +154,7 @@ highlights, and a monthly "what I fixed this month" Reel.
 | Story set | Daily, manual | Polls, Q&A, DM keyword prompts |
 | Collab or live | 1-2 per month | Growth spikes |
 
-Posting windows to start with: Tue-Thu 07:30-09:00 and 12:00-13:00 CET; adjust after 4
+Posting windows to start with: Tue-Thu 08:00-09:30 and 12:30-13:30 Kyiv time (Europe/Kyiv); adjust after 4
 weeks of insights.
 
 ## 7. KPIs
@@ -214,6 +214,9 @@ git tag post-20261218-080000  (or create a branch with that name)
 
 Other workflows:
 
+- `schedule.yml`: every 15 minutes, publishes posts marked `auto_publish: true` once the time
+  in their folder name has passed (it creates the tag for you). See
+  [`docs/content-calendar.md`](docs/content-calendar.md).
 - `trends.yml`: weekly trend report, committed to `reports/`.
 - `token-refresh.yml`: refreshes the long-lived Instagram token before it expires.
 

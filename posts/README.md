@@ -19,13 +19,14 @@ git tag post-... && git push origin post-...      # publish
 | `type` | `image`, `carousel` (2-10 items) or `reel` |
 | `caption` | Light, funny, first line is the hook. **Max 500 characters** including the offer CTA and hashtags (configurable as `caption_max_chars` in `config/brand.yml`). Use `|` block style so `#` isn't read as a YAML comment |
 | `ad` | Offer to advertise: id from `config/brand.yml`, `auto` (rotate, default) or `none` |
-| `video` | Reels only: `voice`, `label`, `ad`, `music`, `scenes` (`show` = on-screen text, `say` = voiceover line, `audio` = recording). Rendered to `media[0]` if that file is missing |
+| `video` | Reels only: `voice`, `label`, `ad`, `music`, `scenes` (`show` = on-screen text, `say` = voiceover line, `audio` = recording, `visual` = animated infographic: counter, devices, bars, checklist, flow, slots, stamp; see `src/igauto/visuals.py`). Rendered to `media[0]` if that file is missing |
 | `media` | File names in the folder (or full https URLs) |
 | `hashtags` | Hashtags always used |
 | `auto_hashtags` | Add best hashtags from the trend analysis (default `true`) |
 | `max_hashtags` | Total cap (default 5) |
 | `cover` | Reel cover image (optional) |
 | `share_to_feed` | Reel also in the grid (default `true`) |
+| `auto_publish` | `true` = published automatically at the folder's time by `schedule.yml` (timezone from `config/brand.yml`); default: only when you create the tag |
 | `dry_run` | `true` = build everything, don't publish |
 | `slides` | `title`/`body` pairs rendered by `scripts/render_slides.py` |
 

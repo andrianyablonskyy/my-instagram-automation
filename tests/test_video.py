@@ -60,3 +60,24 @@ def test_render_silent_video(tmp_path):
     assert 2.0 < video.ffprobe_duration(out) < 10
     srt = (tmp_path / "reel.srt").read_text()
     assert "Hi there." in srt and "Book a call." in srt
+
+
+@pytest.mark.parametrize("visual", [
+    {"type": "counter", "to": 10000, "suffix": " пристроїв"},
+    {"type": "devices", "count": 24, "dead": 0.5},
+    {"type": "bars", "items": [["Залізо", 30], ["Хмара", 45]], "unit": "%"},
+    {"type": "checklist", "items": ["Secure boot", "SBOM"]},
+    {"type": "flow", "items": ["Пристрій", "Шлюз", "Хмара"]},
+    {"type": "slots", "fail": True},
+    {"type": "stamp", "text": "ЦЕГЛА"},
+])
+def test_visuals_draw_every_phase(visual):
+    r = video.Renderer("ЛАЙФХАК", "me")
+    sc = video.Scene(show="Заголовок", say="", start=0, duration=2, visual=visual)
+    frames = [r.frame(t, 0, sc, 2, None) for t in (0, 0.5, 1.2, 2.0)]
+    assert frames[0].tobytes() != frames[-1].tobytes()   # it actually animates
+
+
+def test_unknown_visual_rejected():
+    with pytest.raises(video.VideoError):
+        video.build_scenes({"scenes": [{"show": "x", "say": "y", "visual": {"type": "nope"}}]}, None)
