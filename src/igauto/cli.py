@@ -8,6 +8,7 @@ render REF       Render the animated Reel of posts/REF if it has video: scenes.
 publish REF      Publish posts/REF (REF = post-YYYYMMDD-HHMMSS).
 due              List posts with auto_publish: true whose time has come (for the scheduler).
 refresh-token    Print a refreshed long-lived token to a file (for the refresh workflow).
+serve            Run the HTTP service (health check + public post media) on the server.
 """
 
 from __future__ import annotations
@@ -221,6 +222,13 @@ def cmd_refresh_token(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_serve(args: argparse.Namespace) -> int:
+    from .server import serve
+
+    serve(ROOT, args.host, args.port)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(prog="igauto")
@@ -242,6 +250,10 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("refresh-token")
     r.add_argument("--out", default="new_token.txt")
     r.set_defaults(func=cmd_refresh_token)
+    sv = sub.add_parser("serve")
+    sv.add_argument("--host", default="0.0.0.0")
+    sv.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    sv.set_defaults(func=cmd_serve)
     args = parser.parse_args(argv)
     try:
         return args.func(args)

@@ -1,0 +1,16 @@
+# Runs on the server in /opt/igauto. The deploy workflow copies this file there,
+# writes .env next to it and runs `docker compose pull && docker compose up -d`.
+# Apache on the server owns ports 80/443, so the app listens on localhost only and
+# Apache proxies to it (see docs/server.md).
+services:
+  app:
+    image: ${IMAGE:-ghcr.io/andrianyablonskyy/my-instagram-automation:latest}
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - reports:/app/reports
+    ports:
+      - "127.0.0.1:${APP_PORT:-8010}:8000"
+
+volumes:
+  reports:

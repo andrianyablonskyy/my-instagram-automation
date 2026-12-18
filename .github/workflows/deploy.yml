@@ -1,0 +1,165 @@
+name: Deploy to server
+
+# Builds the Docker image, pushes it to GitHub Container Registry and restarts the
+# containers on the AWS server over SSH (user ubuntu). Setup: docs/server.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write   # push the image to ghcr.io
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  DEPLOY_HOST: ${{ vars.DEPLOY_HOST || 'inst.yablonskyy.com' }}
+  DEPLOY_USER: ${{ vars.DEPLOY_USER || 'ubuntu' }}
+  DEPLOY_DIR: /opt/igauto
+  APP_PORT: ${{ vars.APP_PORT || '8010' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - run: PYTHONPATH=src python -m pytest -q
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: GIT_SHA=${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY || secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::error::Secret SSH_PRIVATE_KEY is not set (see docs/server.md)."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::DEPLOY_KNOWN_HOSTS not set, trusting the host key on first use."
+            ssh-keyscan -H "$DEPLOY_HOST" > ~/.ssh/known_hosts
+          fi
+          cat > ~/.ssh/config <<CFG
+          Host server
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            ServerAliveInterval 30
+          CFG
+
+      - name: Install Docker on the server (first run only)
+        run: |
+          ssh server 'bash -s' <<'SH'
+          set -euo pipefail
+          if ! command -v docker >/dev/null; then
+            curl -fsSL https://get.docker.com | sudo sh
+          fi
+          sudo usermod -aG docker "$USER"
+          sudo install -d -o "$USER" -g "$USER" /opt/igauto
+          SH
+
+      - name: Upload compose files and environment
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+        run: |
+          scp deploy/docker-compose.yml "server:$DEPLOY_DIR/"
+          {
+            echo "IMAGE=$IMAGE:$GITHUB_SHA"
+            echo "APP_PORT=$APP_PORT"
+            echo "GIT_SHA=$GITHUB_SHA"
+            echo "MEDIA_BASE_URL=https://$DEPLOY_HOST"
+            echo "IG_ACCESS_TOKEN=$IG_ACCESS_TOKEN"
+            echo "IG_USER_ID=$IG_USER_ID"
+            echo "IG_API_HOST=$IG_API_HOST"
+            echo "IG_API_VERSION=$IG_API_VERSION"
+          } | ssh server "umask 077 && cat > $DEPLOY_DIR/.env"
+
+      - name: Log in to the registry and restart containers
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          # sg docker: the ubuntu user may have joined the docker group in this same run.
+          echo "$GHCR_TOKEN" | ssh server "sg docker -c 'docker login ghcr.io -u ${{ github.actor }} --password-stdin'"
+          ssh server "cd $DEPLOY_DIR && sg docker -c 'docker compose pull && docker compose up -d --remove-orphans && docker image prune -f'"
+          # The job token expires after the run, so don't leave it on the server.
+          ssh server "sg docker -c 'docker logout ghcr.io'"
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 20); do
+            if out=$(ssh server "curl -fsS http://127.0.0.1:$APP_PORT/healthz"); then
+              echo "$out"
+              if echo "$out" | grep -q "$GITHUB_SHA"; then
+                echo "Deployed $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 3
+          done
+          echo "::error::127.0.0.1:$APP_PORT/healthz on the server did not report $GITHUB_SHA"
+          ssh server "cd $DEPLOY_DIR && sg docker -c 'docker compose ps && docker compose logs --tail=50'"
+          exit 1
+
+      - name: Apache vhost and HTTPS certificate
+        run: ssh server "sudo bash -s $DEPLOY_HOST $APP_PORT" < deploy/apache-site.sh
+
+      - name: Public HTTPS check
+        run: |
+          for i in $(seq 1 10); do
+            if out=$(curl -fsS "https://$DEPLOY_HOST/healthz") && echo "$out" | grep -q "$GITHUB_SHA"; then
+              echo "$out"
+              echo "Live at https://$DEPLOY_HOST/healthz" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::https://$DEPLOY_HOST/healthz did not answer with $GITHUB_SHA"
+          exit 1
