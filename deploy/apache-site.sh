@@ -94,6 +94,14 @@ install_conf() {
 
 a2enmod -q proxy proxy_http ssl headers rewrite >/dev/null
 mkdir -p "$WEBROOT/.well-known/acme-challenge"
+
+# Make Apache pick up renewed certificates (certbot's timer renews them).
+HOOK=/etc/letsencrypt/renewal-hooks/deploy/reload-apache.sh
+if [ ! -e "$HOOK" ]; then
+    install -d "$(dirname "$HOOK")"
+    printf '#!/bin/sh\nsystemctl reload apache2\n' > "$HOOK"
+    chmod 755 "$HOOK"
+fi
 tmp=$(mktemp)
 
 if [ ! -f "$CERT_DIR/fullchain.pem" ]; then

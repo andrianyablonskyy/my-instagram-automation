@@ -4,7 +4,7 @@ name: Deploy to server
 # containers on the AWS server over SSH (user ubuntu). Setup: docs/server.md.
 on:
   push:
-    branches: [main, claude/project-thread-c52tyd]   # TEMP: test deploy before merge
+    branches: [main]
   workflow_dispatch:
 
 permissions:

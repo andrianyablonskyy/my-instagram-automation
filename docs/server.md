@@ -1,16 +1,21 @@
 # Server: inst.yablonskyy.com (AWS, Docker)
 
 An always-on server for the parts that GitHub Actions can't host (for example a webhook
-receiver for comment → DM automation). It runs two containers:
+receiver for comment → DM automation).
 
-| Container | What it does |
-|---|---|
-| `app` | `python -m igauto serve`: `/healthz` and public post media at `/posts/<id>/<file>` |
-| `caddy` | HTTPS for `inst.yablonskyy.com` (free Let's Encrypt certificate), proxies to `app` |
+- Container `app` (`docker compose` in `/opt/igauto`): `python -m igauto serve` on
+  `127.0.0.1:8010`, with `/healthz` and public post media at `/posts/<id>/<file>`.
+- The server's existing **Apache** owns ports 80/443 (it also serves other sites and n8n).
+  [`deploy/apache-site.sh`](../deploy/apache-site.sh) adds the vhost
+  `/etc/apache2/sites-available/inst.yablonskyy.com.conf` in the same style as the other
+  sites: Let's Encrypt via webroot `/var/www/letsencrypt`, HTTP → HTTPS redirect,
+  TLS 1.2/1.3, security headers, reverse proxy to the container. It runs on every deploy, is a
+  no-op when nothing changed, and restores the old config if `apache2ctl configtest` fails.
+  Certificates are renewed by certbot's timer; a deploy hook reloads Apache afterwards.
 
 Every push to `main` runs [`deploy.yml`](../.github/workflows/deploy.yml): tests → build the
 image → push it to `ghcr.io/andrianyablonskyy/my-instagram-automation` → SSH to
-`ubuntu@inst.yablonskyy.com` → `docker compose pull && up -d` in `/opt/igauto` → check
+`ubuntu@inst.yablonskyy.com` → `docker compose pull && up -d` in `/opt/igauto` → Apache vhost and certificate → check
 `https://inst.yablonskyy.com/healthz` reports the new commit. It can also be started by hand:
 Actions → *Deploy to server* → *Run workflow*.
 
@@ -21,9 +26,9 @@ Actions → *Deploy to server* → *Run workflow*.
 - DNS: an `A` record `inst.yablonskyy.com` → the instance's **Elastic IP** (a plain public IP
   changes when the instance is stopped).
 - Security group, inbound: `22/tcp` (SSH, the GitHub runners use changing IPs),
-  `80/tcp` and `443/tcp` (HTTP/HTTPS, Caddy needs 80 to get the certificate).
-- Ubuntu 22.04 or 24.04. Docker is installed by the first deploy (the `ubuntu` user has
-  passwordless `sudo` on AWS images), so nothing else is needed on the machine.
+  `80/tcp` and `443/tcp` (Let's Encrypt needs 80).
+- The deploy needs passwordless `sudo` for `ubuntu` (default on AWS images), Apache and
+  certbot (already on the server). Docker is installed by the deploy if it's missing.
 
 ### 2. A deploy SSH key
 
@@ -44,6 +49,7 @@ Repository → Settings → *Secrets and variables* → Actions:
 |---|---|---|---|
 | `SSH_PRIVATE_KEY` | Secret | yes | Contents of `igauto_deploy` (the private key) |
 | `DEPLOY_KNOWN_HOSTS` | Secret | recommended | Contents of `known_hosts` from step 2 |
+| `APP_PORT` | Variable | no | Local port of the container, default `8010` |
 | `DEPLOY_HOST` | Variable | no | Default `inst.yablonskyy.com` |
 | `DEPLOY_USER` | Variable | no | Default `ubuntu` |
 
