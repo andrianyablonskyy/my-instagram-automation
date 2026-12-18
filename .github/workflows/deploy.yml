@@ -102,6 +102,10 @@ jobs:
           sudo install -d -o "$USER" -g "$USER" /opt/igauto
           SH
 
+      - name: Show what already listens on ports 80 and 443
+        run: |
+          ssh server "sudo ss -ltnp '( sport = :80 or sport = :443 )'; sg docker -c 'docker ps --format \"{{.Names}}  {{.Image}}  {{.Ports}}\"'" || true
+
       - name: Upload compose files and environment
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
