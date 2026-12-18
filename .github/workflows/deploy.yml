@@ -103,10 +103,6 @@ jobs:
           sudo install -d -o "$USER" -g "$USER" /opt/igauto
           SH
 
-      - name: Show the server's web setup (Apache vhosts, ports, containers)
-        run: |
-          ssh server "sudo apache2ctl -S 2>&1 | head -30; sudo cat /etc/apache2/sites-enabled/n8n.adsystem.pro.conf; ls -l /etc/apache2/sites-enabled /etc/apache2/sites-available; command -v certbot; sudo ls /etc/letsencrypt/live; apache2ctl -M 2>/dev/null | grep -E 'proxy|ssl|headers|rewrite'; sudo ss -ltnp '( sport = :80 or sport = :443 )'; sg docker -c 'docker ps --format \"{{.Names}}  {{.Image}}  {{.Ports}}\"'" || true
-
       - name: Upload compose files and environment
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -150,4 +146,20 @@ jobs:
           done
           echo "::error::127.0.0.1:$APP_PORT/healthz on the server did not report $GITHUB_SHA"
           ssh server "cd $DEPLOY_DIR && sg docker -c 'docker compose ps && docker compose logs --tail=50'"
+          exit 1
+
+      - name: Apache vhost and HTTPS certificate
+        run: ssh server "sudo bash -s $DEPLOY_HOST $APP_PORT" < deploy/apache-site.sh
+
+      - name: Public HTTPS check
+        run: |
+          for i in $(seq 1 10); do
+            if out=$(curl -fsS "https://$DEPLOY_HOST/healthz") && echo "$out" | grep -q "$GITHUB_SHA"; then
+              echo "$out"
+              echo "Live at https://$DEPLOY_HOST/healthz" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::https://$DEPLOY_HOST/healthz did not answer with $GITHUB_SHA"
           exit 1
