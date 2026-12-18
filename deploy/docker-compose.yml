@@ -1,5 +1,7 @@
 # Runs on the server in /opt/igauto. The deploy workflow copies this file there,
 # writes .env next to it and runs `docker compose pull && docker compose up -d`.
+# Apache on the server owns ports 80/443, so the app listens on localhost only and
+# Apache proxies to it (see docs/server.md).
 services:
   app:
     image: ${IMAGE:-ghcr.io/andrianyablonskyy/my-instagram-automation:latest}
@@ -7,26 +9,8 @@ services:
     env_file: .env
     volumes:
       - reports:/app/reports
-    expose:
-      - "8000"
-
-  caddy:
-    # Reverse proxy with automatic HTTPS (Let's Encrypt) for SITE_DOMAIN.
-    image: caddy:2
-    restart: unless-stopped
-    depends_on: [app]
-    environment:
-      SITE_DOMAIN: ${SITE_DOMAIN:-inst.yablonskyy.com}
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - "127.0.0.1:${APP_PORT:-8010}:8000"
 
 volumes:
   reports:
-  caddy_data:
-  caddy_config:

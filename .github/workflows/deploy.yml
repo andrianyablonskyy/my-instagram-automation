@@ -20,6 +20,7 @@ env:
   DEPLOY_HOST: ${{ vars.DEPLOY_HOST || 'inst.yablonskyy.com' }}
   DEPLOY_USER: ${{ vars.DEPLOY_USER || 'ubuntu' }}
   DEPLOY_DIR: /opt/igauto
+  APP_PORT: ${{ vars.APP_PORT || '8010' }}
 
 jobs:
   test:
@@ -102,9 +103,9 @@ jobs:
           sudo install -d -o "$USER" -g "$USER" /opt/igauto
           SH
 
-      - name: Show what already listens on ports 80 and 443
+      - name: Show the server's web setup (Apache vhosts, ports, containers)
         run: |
-          ssh server "sudo ss -ltnp '( sport = :80 or sport = :443 )'; sg docker -c 'docker ps --format \"{{.Names}}  {{.Image}}  {{.Ports}}\"'" || true
+          ssh server "sudo apache2ctl -S 2>&1 | head -30; sudo ss -ltnp '( sport = :80 or sport = :443 )'; sg docker -c 'docker ps --format \"{{.Names}}  {{.Image}}  {{.Ports}}\"'" || true
 
       - name: Upload compose files and environment
         env:
@@ -113,10 +114,10 @@ jobs:
           IG_API_HOST: ${{ vars.IG_API_HOST }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
         run: |
-          scp deploy/docker-compose.yml deploy/Caddyfile "server:$DEPLOY_DIR/"
+          scp deploy/docker-compose.yml "server:$DEPLOY_DIR/"
           {
             echo "IMAGE=$IMAGE:$GITHUB_SHA"
-            echo "SITE_DOMAIN=$DEPLOY_HOST"
+            echo "APP_PORT=$APP_PORT"
             echo "GIT_SHA=$GITHUB_SHA"
             echo "MEDIA_BASE_URL=https://$DEPLOY_HOST"
             echo "IG_ACCESS_TOKEN=$IG_ACCESS_TOKEN"
@@ -137,13 +138,16 @@ jobs:
 
       - name: Health check
         run: |
-          for i in $(seq 1 30); do
-            if out=$(curl -fsS "https://$DEPLOY_HOST/healthz"); then
+          for i in $(seq 1 20); do
+            if out=$(ssh server "curl -fsS http://127.0.0.1:$APP_PORT/healthz"); then
               echo "$out"
-              echo "$out" | grep -q "$GITHUB_SHA" && { echo "Deployed $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+              if echo "$out" | grep -q "$GITHUB_SHA"; then
+                echo "Deployed $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
             fi
-            sleep 5
+            sleep 3
           done
-          echo "::error::https://$DEPLOY_HOST/healthz did not report $GITHUB_SHA"
+          echo "::error::127.0.0.1:$APP_PORT/healthz on the server did not report $GITHUB_SHA"
           ssh server "cd $DEPLOY_DIR && sg docker -c 'docker compose ps && docker compose logs --tail=50'"
           exit 1
