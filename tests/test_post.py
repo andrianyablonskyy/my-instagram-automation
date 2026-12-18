@@ -104,3 +104,11 @@ def test_due_posts(tmp_path, monkeypatch):
     due = cli.due_posts(now, "Europe/Berlin", {"post-20261218-073000"})
     # 08:00 Berlin is due; 09:00 not auto; 10:00 in future; 10th too old; 07:30 already tagged
     assert due == ["post-20261218-080000"]
+
+
+def test_brand_config_complete():
+    import yaml
+    cfg = yaml.safe_load((ROOT / "config" / "brand.yml").read_text(encoding="utf-8"))
+    for key in ("handle", "timezone", "theme", "offers", "trends", "caption_max_chars"):
+        assert key in cfg, f"config/brand.yml lost '{key}'"
+    assert cfg["trends"]["hashtags"] and cfg["trends"]["fallback_hashtags"]
