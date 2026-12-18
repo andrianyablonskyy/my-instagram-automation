@@ -16,6 +16,14 @@ def _slides(folder: Path) -> list[str]:
     return [f"/posts/{folder.name}/{f.name}" for f in sorted(folder.glob("slide-*.jpg"))]
 
 
+def _video(folder: Path, post: dict) -> str | None:
+    """URL of the rendered Reel (first media file) if it exists."""
+    media = post.get("media") or []
+    if media and str(media[0]).endswith(".mp4") and (folder / media[0]).is_file():
+        return f"/posts/{folder.name}/{media[0]}"
+    return None
+
+
 def build_data(root: Path) -> dict:
     cfg_path = root / "config" / "brand.yml"
     brand = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
@@ -50,6 +58,7 @@ def build_data(root: Path) -> dict:
             "slides": [{"t": s.get("title", ""), "b": s.get("body", "")} for s in slides],
             "scenes": [{"t": s.get("show", ""), "b": s.get("say", "")} for s in scenes],
             "imgs": _slides(folder),
+            "video": _video(folder, p),
         })
     return {"handle": brand.get("handle", ""), "posts": posts}
 
