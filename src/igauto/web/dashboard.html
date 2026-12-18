@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Календар постів · inst.yablonskyy.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F4EF,#15171C);--bg2:light-dark(#E8E5DE,#1C1E24);--card:light-dark(#FFFFFF,#22252C);
+--ink:light-dark(#1C1E24,#F2F0EA);--muted:light-dark(#6B6F78,#A2A6AF);--line:light-dark(#DAD6CC,#30343C);
+--acc:#FF5C00;--accSoft:light-dark(#FFE6D6,#3A2416);--reel:light-dark(#1C1E24,#F2F0EA);--reelInk:light-dark(#FFFFFF,#1C1E24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tabs{margin-inline-start:auto;display:flex;background:color-mix(in srgb,var(--bg) 12%,transparent);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:inherit;padding:10px 18px;border-radius:999px;min-height:44px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}.who span{opacity:.75}
+.who button{border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:none;color:inherit;border-radius:999px;padding:8px 14px;min-height:40px}
+
+.hero{background:var(--ink);color:var(--bg);padding-bottom:28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700}
+.hero p{margin:10px 0 0;color:color-mix(in srgb,var(--bg) 70%,transparent);max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:color-mix(in srgb,var(--bg) 8%,transparent);border-radius:14px;padding:14px}
+.kpi b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif}
+.kpi span{font-size:13px;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.kpi.hot{background:var(--acc);color:#fff}.kpi.hot span{color:#fff}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding-block:24px 48px;align-items:start}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.bar h2{font-size:28px;margin-inline-end:auto;text-transform:capitalize}
+.nav{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:44px;padding:0 14px}
+.warn{display:flex;gap:10px;align-items:center;background:var(--accSoft);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.warn b{color:var(--acc)}
+
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:13px;color:var(--muted);padding:0 6px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:118px;padding:6px;display:flex;flex-direction:column;gap:6px}
+.day.out{background:transparent;border-style:dashed;opacity:.55}
+.day.today{border:2px solid var(--acc)}
+.day .n{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.day.today .n{color:var(--acc);font-weight:600}
+.day.gap{background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--acc) 9%,transparent) 8px 16px),var(--card)}
+.chip{border:0;text-align:start;border-radius:10px;padding:6px 8px;display:block;background:var(--bg2);border-inline-start:4px solid var(--acc);font-size:13px;line-height:1.25}
+.chip.reel{background:var(--reel);color:var(--reelInk);border-color:var(--acc)}
+.chip.carousel{background:var(--accSoft)}
+.chip[aria-current=true]{box-shadow:0 0 0 3px var(--acc)}
+.chip b{font-weight:600}
+.chip em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--acc);margin:1px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.tile{border:0;padding:0;aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:4px;background:var(--bg2) center/cover}
+.tile[aria-current=true]{outline:4px solid var(--acc);outline-offset:-4px}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10%;text-align:start;background:linear-gradient(#F6F4EF,#E8E5DE);color:#1C1E24}
+.cover i{font-style:normal;align-self:flex-start;background:var(--acc);color:#fff;font:700 clamp(9px,1.6vw,13px)/1 "Space Grotesk",sans-serif;padding:5px 7px;border-radius:5px}
+.cover h3{font-size:clamp(12px,2.4vw,20px);line-height:1.08}
+.cover u{display:block;width:30%;height:3px;background:var(--acc)}
+.tile .when{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:13px;padding:18px 8px 6px;text-align:start}
+.tile .kind{position:absolute;top:6px;right:6px;background:rgba(28,30,36,.75);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.profile{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.ava{width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--acc);font:700 24px "Space Grotesk",sans-serif;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+
+aside{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pv{background:var(--bg2);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{width:240px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#000;position:relative}
+.phone.reel{aspect-ratio:9/16;width:200px}
+.snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.snap>*{flex:0 0 100%;scroll-snap-align:start;height:100%;position:relative}
+.snap img{width:100%;height:100%;object-fit:cover;display:block}
+.snap .cover h3{font-size:22px}.snap .cover i{font-size:12px}
+.sub{position:absolute;left:8%;right:8%;bottom:14%;background:#1C1E24;color:#fff;border-radius:8px;padding:6px 8px;font:600 12px/1.3 Inter,sans-serif}
+.pager{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pager button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px}
+.det{padding:16px 18px 20px;display:grid;gap:14px}
+.det .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--bg2)}
+.tag.a{background:var(--acc);color:#fff}
+.det h3{font-size:22px;line-height:1.15}
+.when2{font-size:15px;color:var(--muted)}
+.cap{white-space:pre-line;font-size:15px;background:var(--bg);border-radius:12px;padding:12px}
+.hs{color:var(--acc);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-bottom:4px}
+.offer{border-inline-start:4px solid var(--acc);padding:6px 12px;background:var(--accSoft);border-radius:0 10px 10px 0;font-size:15px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:14px;counter-increment:s}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:12px;font-weight:600}
+.steps small{display:block;color:var(--muted)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.tog{width:52px;height:30px;border-radius:999px;border:0;background:var(--line);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-checked=true]{background:var(--acc)}.tog[aria-checked=true]::after{left:25px}
+.note{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--muted)}
+
+@media(max-width:980px){main .wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .cal .dow{display:none}.cal{grid-template-columns:minmax(0,1fr)}
+ .day{min-height:0;flex-direction:row;align-items:flex-start}.day .n{width:56px;flex:none;flex-direction:column}
+ .day:not(.has):not(.today){display:none}.day.out{display:none}.chip{flex:1}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:24px}.bar h2{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="dot"></span><span id="handle">@andrian.yablonskyy</span></div>
+  <div class="tabs" role="group" aria-label="Вигляд">
+    <button id="vCal" aria-pressed="true">Календар</button>
+    <button id="vFeed" aria-pressed="false">Сітка профілю</button>
+  </div>
+  <form class="who" method="post" action="/logout"><span>{{USER}}</span><button type="submit">Вийти</button></form>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 id="headline">Наступний пост виходить скоро</h1>
+    <p id="sub">План публікацій за київським часом. Натисніть на пост, щоб побачити прев'ю, підпис і оффер.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<main><div class="wrap">
+  <section id="calView">
+    <div class="bar">
+      <h2 id="month">Місяць</h2>
+      <button class="nav" id="prev" aria-label="Попередній місяць">←</button>
+      <button class="nav" id="today">Сьогодні</button>
+      <button class="nav" id="next" aria-label="Наступний місяць">→</button>
+    </div>
+    <div id="warn"></div>
+    <div class="cal" id="cal"></div>
+  </section>
+  <section id="feedView" hidden>
+    <div class="profile"><div class="ava">AY</div><div><b id="handle2"></b><div class="note">Так виглядатиме верх профілю після всіх запланованих публікацій</div></div></div>
+    <div class="feed" id="feed"></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</div></main>
+
+<footer><div class="wrap">Дані з папок <code>posts/</code> гілки <code>main</code> на момент останнього деплою. Автопублікацію вмикає <code>auto_publish: true</code> у <code>post.yml</code>.</div></footer>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+// p.at is local time in the brand time zone; p.iso carries the exact offset.
+const posts = D.posts.map(p => ({...p, d: new Date(p.iso), day: p.at.slice(0,10)})).sort((a,b)=>a.d-b.d);
+const MONTHS = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+const MONGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const DOW = ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+const DOWL = ['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+const kyiv = d => new Date(d.toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const now = new Date(), todayK = kyiv(now), todayS = ymd(todayK);
+const hm = p => p.at.slice(11,16);
+const longDate = p => { const k = kyiv(p.d); return `${DOWL[k.getDay()]}, ${k.getDate()} ${MONGEN[k.getMonth()]} ${k.getFullYear()} о ${hm(p)}` };
+const kindName = p => p.type === 'reel' ? 'Reel' : 'Карусель';
+const isAuto = p => p.auto;
+
+const upcoming = posts.filter(p => p.d > now);
+const nxt = upcoming[0] || posts[posts.length-1];
+let sel = nxt.id;
+let view = new Date(kyiv(nxt.d).getFullYear(), kyiv(nxt.d).getMonth(), 1);
+if (todayK.getMonth() === view.getMonth() && todayK.getFullYear() === view.getFullYear()) view = new Date(todayK.getFullYear(), todayK.getMonth(), 1);
+
+// Gaps longer than 7 days between consecutive posts.
+const gaps = [];
+for (let i = 1; i < posts.length; i++) {
+  const days = Math.round((Date.parse(posts[i].day) - Date.parse(posts[i-1].day)) / 864e5);
+  if (days > 7) gaps.push({from: posts[i-1], to: posts[i], days: days - 1});
+}
+const inGap = s => gaps.some(g => s > g.from.day && s < g.to.day);
+const dm = s => { const [y,m,d] = s.split('-'); return `${+d}.${m}` };
+
+function hero() {
+  $('handle').textContent = $('handle2').textContent = '@' + D.handle;
+  const ms = nxt.d - now, h = Math.floor(ms / 36e5);
+  $('headline').textContent = upcoming.length
+    ? `Наступний пост ${h < 24 ? `через ${Math.max(h,0)} год` : `через ${Math.ceil(ms / 864e5)} дн.`}: «${nxt.title}»`
+    : 'Усі заплановані пости вже вийшли';
+  const reels = posts.filter(p => p.type === 'reel').length, autoN = posts.filter(isAuto).length;
+  $('kpis').innerHTML = [
+    [upcoming.length, 'у черзі', 'hot'],
+    [`${reels} / ${posts.length - reels}`, 'Reels / каруселі', ''],
+    [`${autoN} з ${posts.length}`, 'автопублікація', ''],
+  ].map(([b,s,c]) => `<div class="kpi ${c}"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+}
+
+function cover(p, big) {
+  return `<div class="cover"><i>${esc(p.label)}</i><h3>${esc(p.title)}</h3><u></u></div>`;
+}
+
+function cal() {
+  const y = view.getFullYear(), m = view.getMonth();
+  $('month').textContent = `${MONTHS[m]} ${y}`;
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - (first.getDay() + 6) % 7);
+  const cells = Array.from({length: 42}, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+  const rows = cells[35].getMonth() !== m ? cells.slice(0, 35) : cells;
+  $('cal').innerHTML = DOW.map(d => `<div class="dow">${d}</div>`).join('') + rows.map(c => {
+    const s = ymd(c), list = posts.filter(p => p.day === s);
+    const cls = ['day', c.getMonth() !== m && 'out', s === todayS && 'today', list.length && 'has', !list.length && inGap(s) && 'gap'].filter(Boolean).join(' ');
+    return `<div class="${cls}"><div class="n"><span>${c.getDate()}</span>${s === todayS ? '<span>сьогодні</span>' : ''}</div>` +
+      list.map(p => `<button class="chip ${p.type}" data-id="${esc(p.id)}" aria-current="${p.id === sel}">
+        <b>${hm(p)}</b><em>${p.type === 'reel' ? esc(p.label) : 'Карусель'}</em><span>${esc(p.title)}</span></button>`).join('') + `</div>`;
+  }).join('');
+  const g = gaps.find(g => g.to.d.getFullYear() === y && g.to.d.getMonth() === m || g.from.d.getFullYear() === y && g.from.d.getMonth() === m);
+  $('warn').innerHTML = g ? `<div class="warn"><span>Пауза <b>${g.days} дн.</b> між ${dm(g.from.day)} і ${dm(g.to.day)}. Алгоритм любить регулярність: варто додати 2–3 пости.</span></div>` : '';
+}
+
+function feed() {
+  // Profile grid shows the newest post first.
+  $('feed').innerHTML = [...posts].reverse().map(p => `<button class="tile" data-id="${esc(p.id)}" aria-current="${p.id === sel}"
+    ${p.imgs[0] ? `style="background-image:url(${p.imgs[0]})"` : ''} aria-label="${esc(p.title)}">
+    ${p.imgs[0] ? '' : cover(p)}<span class="kind">${kindName(p)}</span><span class="when">${dm(p.day)} · ${hm(p)}</span></button>`).join('');
+}
+
+function panel() {
+  const p = posts.find(x => x.id === sel);
+  const frames = p.type === 'reel'
+    ? p.scenes.map((s, i) => `<div><div class="cover"><i>${esc(p.label)}</i><h3>${esc(s.t)}</h3><u></u></div><div class="sub">${esc(s.b)}</div></div>`)
+    : (p.imgs.length ? p.imgs.map((src, i) => `<div><img src="${src}" alt="${esc(p.slides[i]?.t || '')}"></div>`)
+                     : p.slides.map(s => `<div><div class="cover"><h3>${esc(s.t)}</h3><u></u></div></div>`));
+  const steps = p.type === 'reel' ? p.scenes : p.slides;
+  $('panel').innerHTML = `
+    <div class="pv">
+      <div class="phone ${p.type}"><div class="snap" id="snap">${frames.join('')}</div></div>
+      <div class="pager"><button id="sPrev" aria-label="Попередній кадр">←</button><span id="sPos">1 / ${frames.length}</span><button id="sNext" aria-label="Наступний кадр">→</button></div>
+    </div>
+    <div class="det">
+      <div class="meta"><span class="tag a">${esc(p.label)}</span>${p.type === 'reel' ? '<span class="tag">Reel</span>' : ''}${p.d < now ? '<span class="tag">опубліковано</span>' : ''}</div>
+      <div><h3>${esc(p.title)}</h3><div class="when2">${longDate(p)}</div></div>
+      <div><div class="lbl">Підпис</div><div class="cap">${esc(p.caption)}</div><div class="hs">${p.tags.map(t => '#' + esc(t)).join(' ')} + автохештеги</div></div>
+      <div><div class="lbl">Оффер у пості</div><div class="offer">${esc(p.offer || 'без офферу')}</div></div>
+      <div><div class="lbl">${p.type === 'reel' ? 'Сцени й озвучка' : 'Слайди'}</div><ol class="steps">${steps.map(s => `<li><span>${esc(s.t)}<small>${esc(s.b)}</small></span></li>`).join('')}</ol></div>
+      <div class="sw"><div><b>Автопублікація</b><div class="note">${isAuto(p) ? 'Вийде сам о ' + hm(p) : 'Публікується вручну (тег post-…)'}</div></div>
+        <span class="tag ${isAuto(p) ? 'a' : ''}">${isAuto(p) ? 'увімкнена' : 'вимкнена'}</span></div>
+    </div>`;
+  const sn = $('snap'), n = frames.length;
+  const pos = () => Math.round(sn.scrollLeft / sn.clientWidth);
+  const go = d => sn.scrollTo({left: Math.max(0, Math.min(n - 1, pos() + d)) * sn.clientWidth, behavior: 'smooth'});
+  sn.addEventListener('scroll', () => $('sPos').textContent = `${pos() + 1} / ${n}`);
+  $('sPrev').onclick = () => go(-1); $('sNext').onclick = () => go(1);
+}
+
+function render() { hero(); cal(); feed(); panel(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  sel = b.dataset.id; cal(); feed(); panel();
+  if (innerWidth <= 980) $('panel').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+$('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); cal(); };
+$('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); cal(); };
+$('today').onclick = () => { view = new Date(todayK.getFullYear(), todayK.getMonth(), 1); cal(); };
+const setView = v => {
+  $('vCal').setAttribute('aria-pressed', v === 'cal'); $('vFeed').setAttribute('aria-pressed', v === 'feed');
+  $('calView').hidden = v !== 'cal'; $('feedView').hidden = v !== 'feed';
+};
+$('vCal').onclick = () => setView('cal'); $('vFeed').onclick = () => setView('feed');
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  const i = posts.findIndex(p => p.id === sel);
+  if (e.key === 'ArrowRight' && i < posts.length - 1) sel = posts[i + 1].id;
+  else if (e.key === 'ArrowLeft' && i > 0) sel = posts[i - 1].id;
+  else return;
+  const k = kyiv(posts.find(p => p.id === sel).d); view = new Date(k.getFullYear(), k.getMonth(), 1);
+  cal(); feed(); panel();
+});
+render();
+}
+</script>
+</body>
+</html>

@@ -18,9 +18,10 @@ ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
     GITHUB_WORKSPACE=/app \
     GIT_SHA=${GIT_SHA} \
-    PORT=8000
+    PORT=8000 \
+    DATA_DIR=/app/data
 
-RUN useradd --system --uid 10001 igauto && mkdir -p /app/reports && chown igauto /app/reports
+RUN useradd --system --uid 10001 igauto && mkdir -p /app/reports /app/data && chown igauto /app/reports /app/data
 USER igauto
 
 EXPOSE 8000

@@ -6,6 +6,7 @@ from http.server import ThreadingHTTPServer
 
 import pytest
 
+from igauto.auth import Auth
 from igauto.server import make_handler, resolve_media
 
 
@@ -30,7 +31,7 @@ def test_resolve_media_allows_only_post_media(root):
 
 
 def test_http_endpoints(root):
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(root, "abc123"))
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(root, "abc123", Auth("andrian", "pw", b"k")))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{httpd.server_address[1]}"
     try:

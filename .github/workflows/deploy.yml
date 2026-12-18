@@ -109,7 +109,13 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_API_HOST: ${{ vars.IG_API_HOST }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          DASHBOARD_USER: ${{ vars.DASHBOARD_USER || 'andrian' }}
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
         run: |
+          if [ -z "$DASHBOARD_PASSWORD" ]; then
+            echo "::warning::Secret DASHBOARD_PASSWORD is not set: the dashboard login is disabled."
+          fi
           scp deploy/docker-compose.yml "server:$DEPLOY_DIR/"
           {
             echo "IMAGE=$IMAGE:$GITHUB_SHA"
@@ -120,6 +126,10 @@ jobs:
             echo "IG_USER_ID=$IG_USER_ID"
             echo "IG_API_HOST=$IG_API_HOST"
             echo "IG_API_VERSION=$IG_API_VERSION"
+            echo "DASHBOARD_USER=$DASHBOARD_USER"
+            # Single quotes: docker compose takes the value literally (no $ expansion).
+            echo "DASHBOARD_PASSWORD='$DASHBOARD_PASSWORD'"
+            echo "SESSION_SECRET='$SESSION_SECRET'"
           } | ssh server "umask 077 && cat > $DEPLOY_DIR/.env"
 
       - name: Log in to the registry and restart containers
