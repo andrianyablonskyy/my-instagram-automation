@@ -106,3 +106,13 @@ def test_session_expiry_and_disabled_login():
     assert auth.verify(token, now=1000 + 8 * 24 * 3600) is None
     off = Auth("andrian", "", b"k")
     assert not off.enabled and not off.check("ip", "andrian", "")
+
+
+def test_video_url_only_when_rendered(tmp_path):
+    post = tmp_path / "posts" / "post-20270101-080000"
+    post.mkdir(parents=True)
+    (post / "post.yml").write_text("type: reel\nmedia: [reel.mp4]\ncaption: x\n"
+                                   "video:\n  scenes:\n    - {show: A, say: a}\n")
+    assert build_data(tmp_path)["posts"][0]["video"] is None
+    (post / "reel.mp4").write_bytes(b"v")
+    assert build_data(tmp_path)["posts"][0]["video"] == "/posts/post-20270101-080000/reel.mp4"

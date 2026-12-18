@@ -13,13 +13,18 @@ COPY src/ src/
 COPY config/ config/
 COPY posts/ posts/
 
-ARG GIT_SHA=dev
 ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
     GITHUB_WORKSPACE=/app \
-    GIT_SHA=${GIT_SHA} \
     PORT=8000 \
     DATA_DIR=/app/data
+
+# Silent previews of the animated Reels for the dashboard (the publish workflow renders
+# the voiced version itself). Same renderer as CI: python -m igauto render <post>.
+RUN for d in posts/post-*/; do python -m igauto render "$(basename "$d")" || exit 1; done
+
+ARG GIT_SHA=dev
+ENV GIT_SHA=${GIT_SHA}
 
 RUN useradd --system --uid 10001 igauto && mkdir -p /app/reports /app/data && chown igauto /app/reports /app/data
 USER igauto
