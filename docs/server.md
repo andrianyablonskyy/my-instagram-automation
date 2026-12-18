@@ -42,7 +42,7 @@ Repository → Settings → *Secrets and variables* → Actions:
 
 | Name | Kind | Required | Value |
 |---|---|---|---|
-| `DEPLOY_SSH_KEY` | Secret | yes | Contents of `igauto_deploy` (the private key) |
+| `SSH_PRIVATE_KEY` | Secret | yes | Contents of `igauto_deploy` (the private key) |
 | `DEPLOY_KNOWN_HOSTS` | Secret | recommended | Contents of `known_hosts` from step 2 |
 | `DEPLOY_HOST` | Variable | no | Default `inst.yablonskyy.com` |
 | `DEPLOY_USER` | Variable | no | Default `ubuntu` |

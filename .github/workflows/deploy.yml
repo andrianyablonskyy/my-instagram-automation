@@ -4,7 +4,7 @@ name: Deploy to server
 # containers on the AWS server over SSH (user ubuntu). Setup: docs/server.md.
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-c52tyd]   # TEMP: test deploy before merge
   workflow_dispatch:
 
 permissions:
@@ -66,11 +66,11 @@ jobs:
 
       - name: Set up SSH
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY || secrets.DEPLOY_SSH_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           if [ -z "$SSH_PRIVATE_KEY" ]; then
-            echo "::error::Secret DEPLOY_SSH_KEY is not set (see docs/server.md)."
+            echo "::error::Secret SSH_PRIVATE_KEY is not set (see docs/server.md)."
             exit 1
           fi
           install -m 700 -d ~/.ssh
