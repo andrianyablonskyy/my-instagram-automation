@@ -106,3 +106,8 @@ URL. Preview renders from CI are attached to each workflow run as artifacts.
 - Images must be JPEG; carousels 2-10 items; Reels 9:16 MP4 (H.264/AAC).
 - Media URLs must be publicly reachable. With a public repo the workflow uses
   `raw.githubusercontent.com/<repo>/<commit>/...`.
+
+## Server (optional)
+
+An always-on Docker server at `inst.yablonskyy.com` (for webhooks and public media) is
+deployed automatically from `main`. Setup: [`docs/server.md`](server.md).
