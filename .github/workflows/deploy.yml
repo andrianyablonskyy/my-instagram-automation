@@ -105,7 +105,7 @@ jobs:
 
       - name: Show the server's web setup (Apache vhosts, ports, containers)
         run: |
-          ssh server "sudo apache2ctl -S 2>&1 | head -30; sudo ss -ltnp '( sport = :80 or sport = :443 )'; sg docker -c 'docker ps --format \"{{.Names}}  {{.Image}}  {{.Ports}}\"'" || true
+          ssh server "sudo apache2ctl -S 2>&1 | head -30; sudo cat /etc/apache2/sites-enabled/n8n.adsystem.pro.conf; ls -l /etc/apache2/sites-enabled /etc/apache2/sites-available; command -v certbot; sudo ls /etc/letsencrypt/live; apache2ctl -M 2>/dev/null | grep -E 'proxy|ssl|headers|rewrite'; sudo ss -ltnp '( sport = :80 or sport = :443 )'; sg docker -c 'docker ps --format \"{{.Names}}  {{.Image}}  {{.Ports}}\"'" || true
 
       - name: Upload compose files and environment
         env:
