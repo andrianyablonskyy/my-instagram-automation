@@ -2,12 +2,14 @@
 
 Endpoints
 ---------
-GET /healthz              JSON status and the deployed git commit (used by the deploy job).
-GET /posts/<id>/<file>    Post media (JPEG, MP4, SRT) so Instagram can download it from a
+GET  /healthz             JSON status and the deployed git commit (used by the deploy job).
+GET  /posts/<id>/<file>   Post media (JPEG, MP4, SRT) so Instagram can download it from a
                           public URL: set MEDIA_BASE_URL=https://inst.yablonskyy.com.
+GET  /                    Post calendar dashboard (login required, else redirect to /login).
+GET  /login, POST /login  Login form (user and password from the environment, see auth.py).
+POST /logout              End the session.
 
-Only the standard library is used. TLS is terminated by Caddy in front of this service
-(see docker-compose.yml). More endpoints, such as a Meta webhook receiver, go here.
+Built on http.server. TLS is terminated by Apache on the host, which proxies here. More endpoints, such as a Meta webhook receiver, go here.
 """
 
 from __future__ import annotations
@@ -16,8 +18,13 @@ import json
 import logging
 import mimetypes
 import os
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs
+
+from .auth import COOKIE, SESSION_TTL, Auth
+from .dashboard import render_dashboard, render_login
 
 log = logging.getLogger("igauto.server")
 
@@ -39,27 +46,79 @@ def resolve_media(root: Path, url_path: str) -> Path | None:
     return path if path.is_file() else None
 
 
-def make_handler(root: Path, version: str):
+SECURITY_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "Cache-Control": "no-store",
+}
+
+
+def make_handler(root: Path, version: str, auth: Auth):
     class Handler(BaseHTTPRequestHandler):
         server_version = "igauto"
 
-        def _send(self, code: int, body: bytes, ctype: str, head_only: bool = False) -> None:
+        def _send(self, code: int, body: bytes, ctype: str, head_only: bool = False,
+                  headers: dict[str, str] | None = None) -> None:
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
+            for key, value in (headers or {}).items():
+                self.send_header(key, value)
             self.end_headers()
             if not head_only:
                 self.wfile.write(body)
 
+        def _html(self, code: int, body: bytes, head_only: bool = False, **extra: str) -> None:
+            self._send(code, body, "text/html; charset=utf-8", head_only,
+                       {**SECURITY_HEADERS, **{k.replace("_", "-"): v for k, v in extra.items()}})
+
+        def _redirect(self, location: str, cookie: str | None = None) -> None:
+            headers = {"Location": location, **SECURITY_HEADERS}
+            if cookie:
+                headers["Set-Cookie"] = cookie
+            self._send(303, b"", "text/plain", headers=headers)
+
+        def _client(self) -> str:
+            # Apache on the host proxies to us and appends the real address last.
+            fwd = self.headers.get("X-Forwarded-For", "")
+            return fwd.split(",")[-1].strip() or self.client_address[0]
+
+        def _cookie(self, value: str, max_age: int) -> str:
+            secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" else ""
+            return f"{COOKIE}={value}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Lax{secure}"
+
+        def _session_user(self) -> str | None:
+            jar = SimpleCookie()
+            try:
+                jar.load(self.headers.get("Cookie", ""))
+            except Exception:  # malformed cookie header
+                return None
+            morsel = jar.get(COOKIE)
+            return auth.verify(morsel.value if morsel else None)
+
+        def _form(self) -> dict[str, str]:
+            length = min(int(self.headers.get("Content-Length") or 0), 8192)
+            raw = self.rfile.read(length).decode("utf-8", "replace")
+            return {k: v[0] for k, v in parse_qs(raw).items()}
+
         def _get(self, head_only: bool) -> None:
-            if self.path.split("?", 1)[0] == "/healthz":
+            path = self.path.split("?", 1)[0]
+            if path == "/healthz":
                 body = json.dumps({"status": "ok", "version": version}).encode()
                 return self._send(200, body, "application/json", head_only)
-            path = resolve_media(root, self.path)
-            if path is None:
+            if path in ("/", "/dashboard"):
+                user = self._session_user()
+                if not user:
+                    return self._redirect("/login")
+                return self._html(200, render_dashboard(root, user), head_only)
+            if path == "/login":
+                if self._session_user():
+                    return self._redirect("/")
+                return self._html(200, render_login(disabled=not auth.enabled), head_only)
+            media = resolve_media(root, self.path)
+            if media is None:
                 return self._send(404, b"not found\n", "text/plain", head_only)
-            ctype = MEDIA_TYPES.get(path.suffix.lower()) or mimetypes.guess_type(path.name)[0]
-            self._send(200, path.read_bytes(), ctype or "application/octet-stream", head_only)
+            ctype = MEDIA_TYPES.get(media.suffix.lower()) or mimetypes.guess_type(media.name)[0]
+            self._send(200, media.read_bytes(), ctype or "application/octet-stream", head_only)
 
         def do_GET(self) -> None:  # noqa: N802 (http.server API)
             self._get(head_only=False)
@@ -67,14 +126,36 @@ def make_handler(root: Path, version: str):
         def do_HEAD(self) -> None:  # noqa: N802
             self._get(head_only=True)
 
+        def do_POST(self) -> None:  # noqa: N802
+            path = self.path.split("?", 1)[0]
+            if path == "/login":
+                form = self._form()
+                client = self._client()
+                if auth.blocked(client):
+                    log.warning("Login blocked for %s (too many attempts)", client)
+                    return self._html(429, render_login("Забагато спроб. Спробуйте через 15 хвилин."))
+                if auth.check(client, form.get("user", ""), form.get("password", "")):
+                    log.info("Login OK for %s from %s", auth.user, client)
+                    return self._redirect("/", self._cookie(auth.issue(), SESSION_TTL))
+                log.warning("Login failed from %s", client)
+                return self._html(401, render_login("Невірний логін або пароль.",
+                                                    disabled=not auth.enabled))
+            if path == "/logout":
+                return self._redirect("/login", self._cookie("", 0))
+            self._send(404, b"not found\n", "text/plain")
+
         def log_message(self, fmt: str, *args) -> None:
-            log.info("%s %s", self.address_string(), fmt % args)
+            log.info("%s %s", self._client(), fmt % args)
 
     return Handler
 
 
 def serve(root: Path, host: str = "0.0.0.0", port: int = 8000) -> None:
     version = os.environ.get("GIT_SHA", "dev")
-    httpd = ThreadingHTTPServer((host, port), make_handler(root, version))
+    data_dir = Path(os.environ.get("DATA_DIR", root / "data"))
+    auth = Auth.from_env(data_dir)
+    if not auth.enabled:
+        log.warning("DASHBOARD_PASSWORD is not set: dashboard login is disabled")
+    httpd = ThreadingHTTPServer((host, port), make_handler(root, version, auth))
     log.info("Serving on %s:%d (version %s)", host, port, version)
     httpd.serve_forever()

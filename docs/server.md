@@ -4,7 +4,8 @@ An always-on server for the parts that GitHub Actions can't host (for example a 
 receiver for comment → DM automation).
 
 - Container `app` (`docker compose` in `/opt/igauto`): `python -m igauto serve` on
-  `127.0.0.1:8010`, with `/healthz` and public post media at `/posts/<id>/<file>`.
+  `127.0.0.1:8010`, with `/healthz`, public post media at `/posts/<id>/<file>`, and the
+  **post calendar dashboard** at <https://inst.yablonskyy.com/> behind a login.
 - The server's existing **Apache** owns ports 80/443 (it also serves other sites and n8n).
   [`deploy/apache-site.sh`](../deploy/apache-site.sh) adds the vhost
   `/etc/apache2/sites-available/inst.yablonskyy.com.conf` in the same style as the other
@@ -50,6 +51,9 @@ Repository → Settings → *Secrets and variables* → Actions:
 | `SSH_PRIVATE_KEY` | Secret | yes | Contents of `igauto_deploy` (the private key) |
 | `DEPLOY_KNOWN_HOSTS` | Secret | recommended | Contents of `known_hosts` from step 2 |
 | `APP_PORT` | Variable | no | Local port of the container, default `8010` |
+| `DASHBOARD_PASSWORD` | Secret | for the dashboard | Login password. Without it the login is disabled. No `'` in it |
+| `DASHBOARD_USER` | Variable | no | Login name, default `andrian` |
+| `SESSION_SECRET` | Secret | no | Key that signs login cookies; if empty, one is generated on the server and kept |
 | `DEPLOY_HOST` | Variable | no | Default `inst.yablonskyy.com` |
 | `DEPLOY_USER` | Variable | no | Default `ubuntu` |
 
@@ -64,6 +68,16 @@ needed. The server logs in only for the pull and logs out again.
 
 Merge to `main` or run *Deploy to server* by hand. Then open
 <https://inst.yablonskyy.com/healthz>; it shows `{"status": "ok", "version": "<commit>"}`.
+
+## Dashboard
+
+<https://inst.yablonskyy.com/> redirects to `/login`. After login it shows the post calendar
+(month view, profile grid preview, slides/scenes, caption, offer, auto-publish state) built
+from `posts/` and `config/brand.yml` in the deployed image, so it reflects `main` as of the
+last deploy. Sessions last 7 days (HttpOnly, Secure, SameSite=Lax cookie). After 5 wrong
+passwords from one address, login is blocked for 15 minutes. Changing `DASHBOARD_PASSWORD`
+does not end existing sessions; changing `SESSION_SECRET` (or deleting the `data` volume)
+does.
 
 ## Optional: serve post media from the server
 
