@@ -1,0 +1,497 @@
+{
+  "generated_at": "2026-12-21T14:34:32+00:00",
+  "hashtags": {
+    "embeddedsystems": {
+      "count": 50,
+      "median_engagement": 1300.0,
+      "mean_engagement": 2247.6,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 31,
+          "median_engagement": 1445
+        },
+        "IMAGE": {
+          "count": 19,
+          "median_engagement": 1278
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/DEKk9kdxHnQ/",
+          "engagement": 11648,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Here is the parts list, and a photo log of the build steps! I\u2019ll work on cleaning up the code base next."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DgcoS8tCDTW/",
+          "engagement": 11534,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83d\udcacComment \u201cHARDWARE\u201d and I\u2019ll send you my free beginner kit guide: what to buy, why every part is in the kit and your first three builds, ste"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/CslSWOPSjdD/",
+          "engagement": 8957,
+          "media_type": "IMAGE",
+          "hook": "Follow for more"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DSUnpaNAXFA/",
+          "engagement": 6867,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "This project shows how Bluetooth communication behaves at the RF level, using ESP32 + NRF24L01 \u2014 from wiring to flashing, step by step."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DdEm1NAk6mI/",
+          "engagement": 5330,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "From Basics to Real-World Projects \ud83d\ude80"
+        }
+      ]
+    },
+    "iot": {
+      "count": 50,
+      "median_engagement": 1539.0,
+      "mean_engagement": 3945.4,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 34,
+          "median_engagement": 1154.0
+        },
+        "IMAGE": {
+          "count": 16,
+          "median_engagement": 2278.0
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/Dd1Xny2iAeE/",
+          "engagement": 23285,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Onions are getting sharply costlier, but for farmers, higher prices don\u2019t always mean higher earnings."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DKtpRAKSVBU/",
+          "engagement": 19327,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "You cracked JEE \u2705"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DEXScX-INlf/",
+          "engagement": 17478,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Fast, Reliable & User-friendly. Perfect For Students & Professionals."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DMbMsf4I4vI/",
+          "engagement": 16737,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83c\udf0d\u2728 5G Around the World \u2728\ud83c\udf0d"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DQZIzdQjyB9/",
+          "engagement": 16440,
+          "media_type": "IMAGE",
+          "hook": "Computer programmer Harishankar Narayanan uncovered a shocking privacy breach involving his iLife A11 smart vacuum, after discovering that t"
+        }
+      ]
+    },
+    "softwarearchitecture": {
+      "count": 50,
+      "median_engagement": 666.0,
+      "mean_engagement": 1075.0,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 27,
+          "median_engagement": 688
+        },
+        "IMAGE": {
+          "count": 22,
+          "median_engagement": 603.5
+        },
+        "VIDEO": {
+          "count": 1,
+          "median_engagement": 792
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/Df40tjwTVTT/",
+          "engagement": 12715,
+          "media_type": "IMAGE",
+          "hook": "System Design Architecture Patterns Full Course in 2 Hours [FREE]"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/CECI5W4JyP-/",
+          "engagement": 3990,
+          "media_type": "IMAGE",
+          "hook": "SUPER SORTEIO DO ME\u0302S DA ARCH\ud83e\udd85"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/CvvFH6ySjoN/",
+          "engagement": 3935,
+          "media_type": "IMAGE",
+          "hook": "SQL Mindmap\ud83d\udcaf"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DgZLtHzky6o/",
+          "engagement": 1887,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "5 backend architecture patterns every modern engineer should know \ud83d\udc47"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DcTYBzrk8x2/",
+          "engagement": 1769,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83c\udfd7\ufe0f System Design & Architecture Handwritten Notes \ud83d\udcbb\ud83d\udcda"
+        }
+      ]
+    },
+    "medtech": {
+      "count": 50,
+      "median_engagement": 1337.5,
+      "mean_engagement": 4197.2,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 22,
+          "median_engagement": 1156.0
+        },
+        "IMAGE": {
+          "count": 24,
+          "median_engagement": 2201.0
+        },
+        "VIDEO": {
+          "count": 4,
+          "median_engagement": 1073.5
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/C4wpCiUtdN1/",
+          "engagement": 22286,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "#InPics | Prime Minister #NarendraModi addressed the #StartupMahakumbh event yesterday, where thousands of prospective entrepreneurs, invest"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DdglVyGn2Uw/",
+          "engagement": 20028,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "May we never lose the spark to continue and persue our dreams. Padayon fRMT!"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/Cvo7guHMhDi/",
+          "engagement": 19258,
+          "media_type": "IMAGE",
+          "hook": "#backtosport \ud83d\udca5\u26bd\ufe0f eliasn97 \ud83d\udc4d delaysports_berlin"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/CWRhDTHsgsi/",
+          "engagement": 16803,
+          "media_type": "IMAGE",
+          "hook": "Lean on me \u26d1"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DH3LP5StBY5/",
+          "engagement": 14697,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Len 14-ro\u010dn\u00fd Siddarth Nandyala u\u017e teraz men\u00ed svet vedy a technol\u00f3gi\u00ed! \ud83d\ude80"
+        }
+      ]
+    },
+    "automotivesoftware": {
+      "count": 49,
+      "median_engagement": 3,
+      "mean_engagement": 305.8,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 15,
+          "median_engagement": 12
+        },
+        "IMAGE": {
+          "count": 33,
+          "median_engagement": 2
+        },
+        "VIDEO": {
+          "count": 1,
+          "median_engagement": 267
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/DEgzpxeBb61/",
+          "engagement": 8546,
+          "media_type": "IMAGE",
+          "hook": "iziauto \ud83d\udc40 W\u00fcnschen Sie sich eine Software, die Ihnen den Autohandel wirklich erleichtert?"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/C5PqrBLI02V/",
+          "engagement": 1683,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "#pressrelease - We're thrilled to announce that we've signed an agreement with the bmwgroup to form a joint venture for establishing an auto"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DUqY-b3kmeO/",
+          "engagement": 1455,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83d\udcb0 Top 18 High-Paying Tools Embedded Engineers Must Have Hands-On Experience With"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DYEPja9imgR/",
+          "engagement": 857,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "KPIT Technologies Founder and Chairman Ravi Pandit passed away at 76, leaving behind a transformative legacy in automotive software, sustain"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/C21aI3EJziT/",
+          "engagement": 658,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Presently, Automotive industry which is characterized by hardware is swiftly evolving into software defined Mobility platform. The most rece"
+        }
+      ]
+    },
+    "cybersecurity": {
+      "count": 50,
+      "median_engagement": 1750.0,
+      "mean_engagement": 2882.8,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 31,
+          "median_engagement": 1125
+        },
+        "IMAGE": {
+          "count": 19,
+          "median_engagement": 1931
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/DfbuAWNutcP/",
+          "engagement": 19821,
+          "media_type": "IMAGE",
+          "hook": "\ud83d\udce1 RUMAHMU BISA MENJADI TARGET TANPA PERNAH ADA PINTU YANG DIBOBOL."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DgKfRIlpd7E/",
+          "engagement": 8463,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "An Instagram creator has raised privacy concerns after reverse-engineering Blinkit\u2019s Android app, alleging that its code could enable profil"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DgeRwDXEYvJ/",
+          "engagement": 7736,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Cybersecurity is no longer optional\u2014it\u2019s a skill every developer, tester and tech professional should understand. \ud83d\udd10"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/Dg2XGZDm4gN/",
+          "engagement": 7708,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "This post is in remembrance of our friend, my friend, Nightmare Eclipse may he rest in peace - Im not ashamed to admit, in your early 20s yo"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DgXZLtCptTX/",
+          "engagement": 7565,
+          "media_type": "IMAGE",
+          "hook": "Some battles aren\u2019t fought with swords. Some are fought with knowledge, patience, and the ability to think three steps ahead. \ud83d\udda4"
+        }
+      ]
+    },
+    "softwaredefinedvehicle": {
+      "count": 49,
+      "median_engagement": 12,
+      "mean_engagement": 144.0,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 15,
+          "median_engagement": 29
+        },
+        "IMAGE": {
+          "count": 33,
+          "median_engagement": 3
+        },
+        "VIDEO": {
+          "count": 1,
+          "median_engagement": 19
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/CsWFzp6MiMs/",
+          "engagement": 3369,
+          "media_type": "IMAGE",
+          "hook": "Harman Ready Upgrade is a pre-certified domain controller that powers all instrument panel and infotainment screens, head-up displays, inter"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/Db5D1qdgLKf/",
+          "engagement": 1881,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "China hat nicht unsere Autos kopiert. Es hat unser \u00d6kosystem kopiert."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DOVf1MTjrJ_/",
+          "engagement": 538,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83d\ude97\ud83d\ude80At IAA Mobility 2025, ZF is redefining the future of driving and shows how cars will drive tomorrow: electrically, connected, safe."
+        },
+        {
+          "permalink": "https://www.instagram.com/p/ClCiC1MrY_-/",
+          "engagement": 141,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "***PLEASE BRING YOUR SOFTEST \ud83c\udf45. THE HARD ONES BRUISE.*** If you\u2019re coming to automobilityla at the laautoshow tomorrow 11/17, come by Theate"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/C1L8rbYPMrO/",
+          "engagement": 122,
+          "media_type": "IMAGE",
+          "hook": "\u0e17\u0e19\u0e23\u0e2d\u0e2d\u0e22\u0e39\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e1b\u0e35\u0e27\u0e48\u0e32\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e44\u0e2b\u0e23\u0e48\u0e08\u0e30\u0e2d\u0e2d\u0e01\u0e23\u0e38\u0e48\u0e19\u0e43\u0e2b\u0e21\u0e48 \u0e43\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e01\u0e47\u0e23\u0e31\u0e1a\u0e23\u0e16\u0e21\u0e32\u0e41\u0e25\u0e49\u0e27 Tesla Model 3 Highland \u0e23\u0e38\u0e48\u0e19 Long Range \u0e2a\u0e35\u0e02\u0e32\u0e27\u0e40\u0e1a\u0e32\u0e30\u0e02\u0e32\u0e27 \u26a1\ufe0f\ud83d\ude0e"
+        }
+      ]
+    },
+    "edgeai": {
+      "count": 50,
+      "median_engagement": 362.5,
+      "mean_engagement": 1351.0,
+      "media_types": {
+        "CAROUSEL_ALBUM": {
+          "count": 30,
+          "median_engagement": 742.5
+        },
+        "IMAGE": {
+          "count": 19,
+          "median_engagement": 140
+        },
+        "VIDEO": {
+          "count": 1,
+          "median_engagement": 348
+        }
+      },
+      "top_posts": [
+        {
+          "permalink": "https://www.instagram.com/p/DdjJQDFjc9w/",
+          "engagement": 13185,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83d\udcdf A real foundation model that fits in 14MB. // needle from cactus-compute is a 45M-param model in a single 14MB binary that runs fully offl"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/CNlpuWMsya3/",
+          "engagement": 8190,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "MaskCam is an nvidiaai Jetson Nano-based camera system that measures crowd face mask usage in real-time, with all AI computation performed a"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/Cnz34_bhUl1/",
+          "engagement": 7748,
+          "media_type": "IMAGE",
+          "hook": "The #NVIDIAJetson Orin NX 16GB module is now available. Experience the world\u2019s most powerful #AI computer for autonomous, power-efficient ma"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DZNcoXBFkcz/",
+          "engagement": 5950,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "Como parte del equipo de arduino.cc , tengo el privilegio incre\u00edble de probar hardware nuevo antes que nadie. Hoy les presento a esta bestia"
+        },
+        {
+          "permalink": "https://www.instagram.com/p/DP6h3xsEqVy/",
+          "engagement": 5498,
+          "media_type": "CAROUSEL_ALBUM",
+          "hook": "\ud83d\ude80 Google just killed the cloud monopoly."
+        }
+      ]
+    }
+  },
+  "accounts": {},
+  "co_hashtags": [
+    [
+      "ai",
+      35
+    ],
+    [
+      "engineering",
+      32
+    ],
+    [
+      "innovation",
+      29
+    ],
+    [
+      "electronics",
+      27
+    ],
+    [
+      "technology",
+      27
+    ],
+    [
+      "programming",
+      26
+    ],
+    [
+      "coding",
+      23
+    ],
+    [
+      "robotics",
+      22
+    ],
+    [
+      "stem",
+      21
+    ],
+    [
+      "computerscience",
+      19
+    ],
+    [
+      "diyelectronics",
+      19
+    ],
+    [
+      "tech",
+      19
+    ],
+    [
+      "automation",
+      18
+    ],
+    [
+      "computerengineering",
+      18
+    ],
+    [
+      "artificialintelligence",
+      18
+    ],
+    [
+      "esp32",
+      17
+    ],
+    [
+      "electronicengineering",
+      17
+    ],
+    [
+      "cyb3rn0id",
+      17
+    ],
+    [
+      "embeddedsystems",
+      17
+    ],
+    [
+      "machinelearning",
+      17
+    ]
+  ],
+  "recommended_hashtags": [
+    "cybersecurity",
+    "iot",
+    "medtech",
+    "embeddedsystems",
+    "softwarearchitecture",
+    "edgeai",
+    "softwaredefinedvehicle",
+    "automotivesoftware"
+  ],
+  "notes": [
+    "@bytebytego: GET 17841404718950258 -> HTTP 400: (#10) Application does not have permission for this action"
+  ]
+}
