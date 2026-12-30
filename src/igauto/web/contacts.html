@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Акаунти · inst.yablonskyy.com</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#15171C);--card:light-dark(#FFFFFF,#22252C);
+--ink:light-dark(#1C1E24,#F2F0EA);--muted:light-dark(#6B6F78,#A2A6AF);--line:light-dark(#DAD6CC,#30343C);--acc:#FF5C00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px;display:grid;gap:14px}
+header,.top,.switch{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:32px;line-height:1.1}h2{margin:0;font-size:18px;overflow-wrap:anywhere}
+a{color:inherit}p{margin:0}small{color:var(--muted);font-size:13px}
+form{margin:0}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.switch button{background:var(--acc);border-color:var(--acc);color:#1C1E24;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpis b{display:block;font-size:26px;line-height:1.1}
+.meta{color:var(--muted);font-size:14px;margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;border:1px solid var(--line)}
+.tag.a,.tag.sent{background:var(--acc);border-color:var(--acc);color:#1C1E24}.tag.failed{border-color:var(--acc)}
+summary{cursor:pointer;min-height:32px}ul{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:10px}
+li{overflow-wrap:anywhere}li small{display:block}
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="/">← Календар постів</a><form method="post" action="/logout"><small>{{USER}}</small> <button>Вийти</button></form></header>
+<h1>Акаунти</h1>
+<section class="card switch"><div><b>Автовідповідь {{SWITCH}}</b><br><small>{{STATE}}</small></div>
+<form method="post" action="/contacts/autoreply"><input type="hidden" name="state" value="{{NEXT}}"><button>{{ACTION}}</button></form></section>
+<section class="kpis"><div class="card"><b>{{TOTAL}}</b><small>акаунтів</small></div><div class="card"><b>{{SENT}}</b><small>чеклістів надіслано</small></div><div class="card"><b>{{LEADS}}</b><small>питали про послуги</small></div></section>
+{{ROWS}}
+</div></body>
+</html>

@@ -55,6 +55,7 @@ Repository → Settings → *Secrets and variables* → Actions.
 |---|---|---|---|
 | `IG_ACCESS_TOKEN` | Secret | yes | Token from step 3 |
 | `IG_USER_ID` | Secret | yes | Instagram business account id |
+| `IG_MESSAGING_TOKEN` | Secret | for auto-reply | Instagram Login token, see [`autoreply.md`](autoreply.md) |
 | `META_APP_ID` | Secret | for token refresh | App id |
 | `META_APP_SECRET` | Secret | for token refresh | App secret |
 | `GH_SECRETS_PAT` | Secret | for token refresh | Fine-grained PAT, this repo, *Secrets: read and write* |

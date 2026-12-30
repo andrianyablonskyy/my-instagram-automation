@@ -1,0 +1,14 @@
+# Auto-reply to comments and Direct messages (src/igauto/inbox.py).
+# Which keyword sends which checklist is in config/checklists.yml. The on/off switch is on
+# the dashboard page /contacts and is OFF until it is turned on there.
+
+# Public answer under the comment, sent after the Direct message went out. One is picked at random.
+public_replies:
+  - "Надіслав у дірект 📬 Якщо не видно, гляньте в запитах на повідомлення."
+  - "Чекліст уже у вашому діректі 📋 Перевірте й папку запитів."
+  - "Готово, полетіло в дірект 🚀 Може лежати в запитах на повідомлення."
+
+# Words that mark the account as a lead in the dashboard. Nobody gets an automatic answer to these.
+leads:
+  - {label: АУДИТ, keywords: [аудит, audit]}
+  - {label: ПЛАН, keywords: [план]}

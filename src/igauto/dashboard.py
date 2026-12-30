@@ -78,6 +78,66 @@ def render_login(error: str = "", disabled: bool = False) -> bytes:
     return html.replace("{{ERROR}}", msg).encode()
 
 
+STATUS = {"waiting": "чекає", "sending": "надсилається", "sent": "чекліст надіслано",
+          "failed": "не надіслано", "skipped": "без відповіді"}
+
+
+def _when(ts: float) -> str:
+    return datetime.fromtimestamp(ts, ZoneInfo("Europe/Kyiv")).strftime("%d.%m.%Y %H:%M")
+
+
+def _contact_row(c: dict) -> str:
+    name = _esc(c["username"] or f"id {c['ig_id']}")
+    link = (f'<a href="https://www.instagram.com/{name}/" target="_blank" rel="noopener noreferrer">@{name}</a>'
+            if c["username"] else name)
+    n = {k: sum(e["kind"] == k for e in c["events"]) for k in ("comment", "dm")}
+    asked = next((e for e in c["events"] if e["status"]), None)
+    tags = "".join(f'<span class="tag a">{_esc(x)}</span>' for x in sorted({e["lead"] for e in c["events"] if e["lead"]}))
+    if asked:
+        detail = f'<small>{_esc(asked["detail"])}</small>' if asked["detail"] else ""
+        tags += f'<span class="tag {asked["status"]}">{STATUS[asked["status"]]}</span>{detail}'
+    items = "".join(
+        f'<li><small>{_when(e["at"])} · '
+        + (f'<a href="{_esc(e["permalink"])}" target="_blank" rel="noopener noreferrer">коментар</a>'
+           if e["kind"] == "comment" and e["permalink"] else "коментар" if e["kind"] == "comment" else "Direct")
+        + f'</small>{_esc(e["text"]) or "(без тексту)"}</li>' for e in c["events"][:20])
+    return f"""<article class="card"><div class="top"><h2>{link}</h2><span class="tags">{tags}</span></div>
+<p class="meta">Коментарів: {n["comment"]} · у Direct: {n["dm"]} · вперше {_when(c["first_seen"])} · востаннє {_when(c["last_seen"])}</p>
+<details><summary>Що писали</summary><ul>{items}</ul>
+<form method="post" action="/contacts/forget"><input type="hidden" name="id" value="{c["id"]}"><button>Видалити дані акаунта</button></form></details></article>"""
+
+
+def render_contacts(contacts, inbox, user: str) -> bytes:
+    people = contacts.list()
+    on = contacts.enabled
+    if inbox is None:
+        state = "Instagram ще не підключений: немає секрету IG_MESSAGING_TOKEN, тому коментарі й Direct не читаються."
+    elif inbox.errors:
+        state = "Помилка Instagram: " + "; ".join(inbox.errors)
+    elif inbox.last_ok:
+        state = f"Instagram підключений, остання перевірка {_when(inbox.last_ok)}."
+    else:
+        state = "Instagram підключений, перша перевірка ще триває."
+    if inbox is not None and not inbox.checklists:
+        state += " Файл чекліста ще не додано, тому надсилати нічого."
+    html = (WEB / "contacts.html").read_text(encoding="utf-8")
+    for key, value in {
+        "USER": _esc(user), "STATE": _esc(state), "TOTAL": str(len(people)),
+        "SENT": str(sum(e["status"] == "sent" for c in people for e in c["events"])),
+        "LEADS": str(sum(any(e["lead"] for e in c["events"]) for c in people)),
+        "SWITCH": "увімкнена" if on else "вимкнена", "NEXT": "off" if on else "on",
+        "ACTION": "Вимкнути" if on else "Увімкнути",
+        # Last: it holds other people's text, which must not be scanned for placeholders.
+        "ROWS": "".join(map(_contact_row, people)) or '<p class="card">Поки що ніхто не писав.</p>',
+    }.items():
+        html = html.replace("{{" + key + "}}", value)
+    return html.encode()
+
+
+def render_privacy() -> bytes:
+    return (WEB / "privacy.html").read_bytes()
+
+
 def _esc(text: str) -> str:
     return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace('"', "&quot;").replace("'", "&#39;"))

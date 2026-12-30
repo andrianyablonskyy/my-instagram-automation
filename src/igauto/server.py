@@ -8,8 +8,13 @@ GET  /posts/<id>/<file>   Post media (JPEG, MP4, SRT) so Instagram can download 
 GET  /                    Post calendar dashboard (login required, else redirect to /login).
 GET  /login, POST /login  Login form (user and password from the environment, see auth.py).
 POST /logout              End the session.
+GET  /contacts            Accounts that commented or wrote to Direct (login required).
+POST /contacts/autoreply  Switch the auto-reply on or off (login required).
+POST /contacts/forget     Delete everything about one account (login required).
+GET  /checklists/<f>.pdf  Checklists that the auto-reply links to (public).
+GET  /privacy             Privacy policy, which Meta needs to publish the app (public).
 
-Built on http.server. TLS is terminated by Apache on the host, which proxies here. More endpoints, such as a Meta webhook receiver, go here.
+Built on http.server. TLS is terminated by Apache on the host, which proxies here.
 """
 
 from __future__ import annotations
@@ -18,13 +23,16 @@ import json
 import logging
 import mimetypes
 import os
+import time
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 from .auth import COOKIE, SESSION_TTL, Auth
-from .dashboard import render_dashboard, render_login
+from .contacts import Contacts
+from .dashboard import render_contacts, render_dashboard, render_login, render_privacy
+from .inbox import Inbox, start
 
 log = logging.getLogger("igauto.server")
 
@@ -46,13 +54,24 @@ def resolve_media(root: Path, url_path: str) -> Path | None:
     return path if path.is_file() else None
 
 
+def resolve_checklist(root: Path, url_path: str) -> Path | None:
+    """Map /checklists/<file>.pdf to a file, or None if not allowed."""
+    parts = url_path.split("?", 1)[0].strip("/").split("/")
+    if len(parts) != 2 or parts[0] != "checklists" or "\\" in parts[1]:
+        return None
+    base = (root / "checklists").resolve()
+    path = (base / parts[1]).resolve()
+    return path if path.parent == base and path.suffix == ".pdf" and path.is_file() else None
+
+
 SECURITY_HEADERS = {
     "X-Frame-Options": "DENY",
     "Cache-Control": "no-store",
 }
 
 
-def make_handler(root: Path, version: str, auth: Auth):
+def make_handler(root: Path, version: str, auth: Auth, contacts: Contacts | None = None,
+                 inbox: Inbox | None = None):
     class Handler(BaseHTTPRequestHandler):
         server_version = "igauto"
 
@@ -114,6 +133,16 @@ def make_handler(root: Path, version: str, auth: Auth):
                 if self._session_user():
                     return self._redirect("/")
                 return self._html(200, render_login(disabled=not auth.enabled), head_only)
+            if path == "/contacts" and contacts:
+                user = self._session_user()
+                if not user:
+                    return self._redirect("/login")
+                return self._html(200, render_contacts(contacts, inbox, user), head_only)
+            if path == "/privacy":
+                return self._html(200, render_privacy(), head_only)
+            pdf = resolve_checklist(root, self.path)
+            if pdf:
+                return self._send(200, pdf.read_bytes(), "application/pdf", head_only)
             media = resolve_media(root, self.path)
             if media is None:
                 return self._send(404, b"not found\n", "text/plain", head_only)
@@ -140,6 +169,20 @@ def make_handler(root: Path, version: str, auth: Auth):
                 log.warning("Login failed from %s", client)
                 return self._html(401, render_login("Невірний логін або пароль.",
                                                     disabled=not auth.enabled))
+            if path in ("/contacts/autoreply", "/contacts/forget") and contacts:
+                if not self._session_user():
+                    return self._redirect("/login")
+                # SameSite=Lax lets other subdomains of yablonskyy.com through; this does not.
+                if urlsplit(self.headers.get("Origin", "")).netloc != self.headers.get("Host"):
+                    return self._send(403, b"forbidden\n", "text/plain")
+                form = self._form()
+                if path == "/contacts/autoreply":
+                    on = form.get("state") == "on"
+                    contacts.set("autoreply", "on" if on else "off")
+                    log.info("Auto-reply switched %s", "on" if on else "off")
+                elif form.get("id", "").isdigit():
+                    contacts.forget(int(form["id"]), time.time())
+                return self._redirect("/contacts")
             if path == "/logout":
                 return self._redirect("/login", self._cookie("", 0))
             self._send(404, b"not found\n", "text/plain")
@@ -156,6 +199,8 @@ def serve(root: Path, host: str = "0.0.0.0", port: int = 8000) -> None:
     auth = Auth.from_env(data_dir)
     if not auth.enabled:
         log.warning("DASHBOARD_PASSWORD is not set: dashboard login is disabled")
-    httpd = ThreadingHTTPServer((host, port), make_handler(root, version, auth))
+    contacts = Contacts(data_dir / "contacts.db")
+    inbox = start(root, contacts)
+    httpd = ThreadingHTTPServer((host, port), make_handler(root, version, auth, contacts, inbox))
     log.info("Serving on %s:%d (version %s)", host, port, version)
     httpd.serve_forever()
