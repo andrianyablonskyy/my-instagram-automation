@@ -1,0 +1,18 @@
+# Which file a comment keyword delivers. Read by the comment -> DM auto-reply.
+#   offer     id in config/brand.yml whose CTA promises this checklist
+#   keywords  accepted spellings, lower case (compare case-insensitively)
+#   file      path from the repository root (content: the .yml next to it)
+#   dm_text   the message; {link} becomes the public URL of the file. The Instagram API
+#             allows at most 1000 bytes (UTF-8) including the URL
+checklists:
+  - id: device-readiness
+    offer: checklist
+    title: "Чекліст готовності підключеного пристрою"
+    keywords: ["чекліст", "чеклист", "чек-ліст", "чек-лист", "чек ліст", "чек лист", "checklist"]
+    file: checklists/device-readiness-uk.pdf
+    dm_text: |
+      Тримайте чекліст готовності пристрою 📋 30 перевірок: від secure boot до EU CRA.
+
+      {link}
+
+      Порожні квадратики це нормально, для цього він і потрібен. Якщо їх забагато, розберемо архітектуру вашого пристрою за 20 хвилин безкоштовно: посилання в профілі.
