@@ -1,5 +1,6 @@
 type: reel
 auto_publish: false        # true = опублікувати автоматично в час з назви папки
+ad: blueprint   # pinned so the offer stays the same after rescheduling
 caption: |
   "На моєму столі працює" це не стратегія релізу. 🙃
 
