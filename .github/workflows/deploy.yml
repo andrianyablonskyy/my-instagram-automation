@@ -107,6 +107,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_MESSAGING_TOKEN: ${{ secrets.IG_MESSAGING_TOKEN }}
           IG_API_HOST: ${{ vars.IG_API_HOST }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
           DASHBOARD_USER: ${{ vars.DASHBOARD_USER || 'andrian' }}
@@ -124,6 +125,7 @@ jobs:
             echo "MEDIA_BASE_URL=https://$DEPLOY_HOST"
             echo "IG_ACCESS_TOKEN=$IG_ACCESS_TOKEN"
             echo "IG_USER_ID=$IG_USER_ID"
+            echo "IG_MESSAGING_TOKEN=$IG_MESSAGING_TOKEN"
             echo "IG_API_HOST=$IG_API_HOST"
             echo "IG_API_VERSION=$IG_API_VERSION"
             echo "DASHBOARD_USER=$DASHBOARD_USER"

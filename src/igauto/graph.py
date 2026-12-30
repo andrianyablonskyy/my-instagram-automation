@@ -102,6 +102,17 @@ class GraphClient:
     def post(self, path: str, **params: Any) -> dict[str, Any]:
         return self.request("POST", path, **params)
 
+    def post_json(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
+        """One POST with a JSON body and no retry: for messages, where a retry may send twice."""
+        try:
+            resp = self.session.post(f"{self.base_url}/{path}", json=body, timeout=self.timeout,
+                                     headers={"Authorization": f"Bearer {self.access_token}"})
+        except requests.RequestException as exc:
+            raise GraphError(f"POST {path}: network error {type(exc).__name__}") from None
+        if not resp.ok:
+            raise _to_error("POST", path, resp)
+        return resp.json() if resp.content else {}
+
     # ------------------------------------------------------------------ login
     def login(self) -> dict[str, Any]:
         """Verify the token and return basic account info."""

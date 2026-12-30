@@ -1,7 +1,7 @@
 # Server: inst.yablonskyy.com (AWS, Docker)
 
-An always-on server for the parts that GitHub Actions can't host (for example a webhook
-receiver for comment → DM automation).
+An always-on server for the parts that GitHub Actions can't host, such as the comment → DM
+auto-reply.
 
 - Container `app` (`docker compose` in `/opt/igauto`): `python -m igauto serve` on
   `127.0.0.1:8010`, with `/healthz`, public post media at `/posts/<id>/<file>`, and the
@@ -76,8 +76,11 @@ Merge to `main` or run *Deploy to server* by hand. Then open
 from `posts/` and `config/brand.yml` in the deployed image, so it reflects `main` as of the
 last deploy. Sessions last 7 days (HttpOnly, Secure, SameSite=Lax cookie). After 5 wrong
 passwords from one address, login is blocked for 15 minutes. Changing `DASHBOARD_PASSWORD`
-does not end existing sessions; changing `SESSION_SECRET` (or deleting the `data` volume)
-does.
+does not end existing sessions; changing `SESSION_SECRET` (or deleting the `data` volume,
+which also holds the record of accounts) does.
+
+The *Акаунти* page (`/contacts`) lists who commented or wrote to Direct and holds the
+auto-reply switch: [`autoreply.md`](autoreply.md).
 
 ## Optional: serve post media from the server
 
