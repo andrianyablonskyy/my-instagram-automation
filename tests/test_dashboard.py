@@ -51,9 +51,9 @@ def test_build_data_reads_repo_posts():
     assert data["handle"] == "andrian.yablonskyy"
     ids = [p["id"] for p in data["posts"]]
     assert ids == sorted(ids) and ids
-    post = next(p for p in data["posts"] if p["id"] == "post-20261218-080000")
-    assert post["iso"] == "2026-12-18T08:00:00+02:00"
-    assert post["imgs"][0] == "/posts/post-20261218-080000/slide-01.jpg"
+    post = next(p for p in data["posts"] if p["id"] == "post-20261230-180000")
+    assert post["iso"] == "2026-12-30T18:00:00+02:00"
+    assert post["imgs"][0] == "/posts/post-20261230-180000/slide-01.jpg"
 
 
 def test_dashboard_requires_login(server):

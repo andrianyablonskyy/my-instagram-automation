@@ -87,12 +87,12 @@ Optional background music: add `music: music.mp3` under `video:` (use royalty-fr
 
 ## 6. Test
 
-1. Actions → *Publish Instagram post* → *Run workflow* with `ref_name=post-20261218-080000`
+1. Actions → *Publish Instagram post* → *Run workflow* with `ref_name=post-20261230-180000`
    and **dry run** checked. The job summary shows the login result, trend report and the
    final caption.
 2. Actions → *Weekly Instagram trend report* → *Run workflow*.
 3. Publish for real by creating the tag:
-   `git tag post-20261218-080000 && git push origin post-20261218-080000`.
+   `git tag post-20261230-180000 && git push origin post-20261230-180000`.
 
 Rendered videos are pushed to a `media` branch so Instagram can download them from a public
 URL. Preview renders from CI are attached to each workflow run as artifacts.

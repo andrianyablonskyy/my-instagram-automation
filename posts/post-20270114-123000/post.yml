@@ -1,6 +1,7 @@
 # Анімована версія каруселі про ціну пристрою.
 type: reel
 auto_publish: false        # true = опублікувати автоматично в час з назви папки
+ad: ota-audit   # pinned so the offer stays the same after rescheduling
 caption: |
   Скільки насправді коштує підключений пристрій? Спойлер: залізо найдешевша частина. 🧾
 

@@ -9,7 +9,7 @@ caption: |
   Я будую всю цю екосистему для medtech, automotive та IoT. Гортайте, зберігайте і надішліть колезі, який каже "OTA додамо потім". 😅
 hashtags: [embeddedsystems, iot, softwarearchitecture]
 auto_hashtags: true
-ad: checklist
+ad: free-review   # the checklist and the comment-to-DM automation are not ready yet
 max_hashtags: 5
 dry_run: false
 media: [slide-01.jpg, slide-02.jpg, slide-03.jpg, slide-04.jpg, slide-05.jpg, slide-06.jpg, slide-07.jpg]

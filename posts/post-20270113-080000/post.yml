@@ -1,5 +1,6 @@
 type: reel
 auto_publish: false        # true = опублікувати автоматично в час з назви папки
+ad: ota-audit   # pinned so the offer stays the same after rescheduling
 caption: |
   Випустити прошивку з відкритим debug-портом це як залишити ключі в дверях із запискою "будь ласка, не треба". 🔑
 
